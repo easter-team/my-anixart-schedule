@@ -1,1 +1,11 @@
-config.json
+{
+  "days": [
+    { "id": "day-0", "name": "Пн", "anime": [] },
+    { "id": "day-1", "name": "Вт", "anime": [] },
+    { "id": "day-2", "name": "Ср", "anime": [] },
+    { "id": "day-3", "name": "Чт", "anime": [] },
+    { "id": "day-4", "name": "Пт", "anime": [] },
+    { "id": "day-5", "name": "Сб", "anime": [] },
+    { "id": "day-6", "name": "Вс", "anime": [] }
+  ]
+}
