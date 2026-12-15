@@ -3,63 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d0b14">
+<meta name="theme-color" content="#070d1a">
 <title>AniSchedule — моё расписание аниме</title>
-<meta name="description" content="Редактор расписания выхода аниме в стиле Anixart. GitHub Pages + config.json.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
+<meta name="description" content="Редактор расписания выхода аниме. GitHub Pages + config.json.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#0d0b14;--bg2:#15121f;--card:#1e1a2e;--card2:#262040;
-  --line:#2c2542;--line2:#3a3157;--acc:#a855f7;--acc2:#7c3aed;
-  --txt:#e5e1f0;--mut:#9d94b8;--dim:#6f6689;
-  --ok:#22c55e;--err:#ef4444;--warn:#f59e0b;
-  --r:16px;--topbar:64px;--tabs:56px;
+  --bg:#070d1a;--bg2:#0a1120;--card:#0e1626;--card2:#141f36;
+  --line:#1d2b47;--line2:#2a3d63;--acc:#3b82f6;--acc2:#2563eb;--acc3:#60a5fa;
+  --txt:#e8eefb;--mut:#94a6c8;--dim:#5c6f92;
+  --ok:#34d399;--err:#f87171;--warn:#fbbf24;
+  --r:14px;--topbar:60px;--tabs:54px;
 }
 html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  color:var(--txt);min-height:100vh;
-  background:
-    radial-gradient(1100px 560px at 85% -10%,rgba(124,58,237,.20),transparent 60%),
-    radial-gradient(900px 500px at -10% 110%,rgba(168,85,247,.12),transparent 60%),
-    var(--bg);
-  background-attachment:fixed;
-}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--txt);min-height:100vh;
+  background:radial-gradient(1000px 520px at 85% -10%,rgba(37,99,235,.16),transparent 60%),
+             radial-gradient(800px 460px at -10% 110%,rgba(56,189,248,.07),transparent 60%),var(--bg);
+  background-attachment:fixed}
+::selection{background:rgba(59,130,246,.35)}
+button,a,input,select,label{touch-action:manipulation}
 .hidden{display:none!important}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 input,select{font:inherit}
-a{color:var(--acc)}
+a{color:var(--acc3)}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
 ::-webkit-scrollbar-track{background:transparent}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 svg{display:block}
-.topbar{
-  position:sticky;top:0;z-index:50;height:var(--topbar);
-  display:flex;align-items:center;gap:14px;padding:0 20px;
-  background:rgba(13,11,20,.82);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
+.topbar{position:sticky;top:0;z-index:50;height:var(--topbar);display:flex;align-items:center;gap:14px;padding:0 20px;
+  background:rgba(7,13,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{
-  width:38px;height:38px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;
-  box-shadow:0 4px 18px rgba(124,58,237,.45);
-}
-.logo svg{width:18px;height:18px;margin-left:2px}
-.brand h1{font-size:17px;font-weight:800;letter-spacing:.2px;
-  background:linear-gradient(90deg,#c4b5fd,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:36px;height:36px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 4px 16px rgba(37,99,235,.4)}
+.logo svg{width:17px;height:17px;margin-left:2px}
+.brand h1{font-size:16px;font-weight:800;letter-spacing:.2px;color:var(--txt)}
 .brand small{display:block;font-size:11px;color:var(--dim);font-weight:500}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.status-chip{
-  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
-  font-size:12px;font-weight:600;color:var(--mut);
-  background:var(--card);border:1px solid var(--line);transition:.2s;
-}
+.status-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--mut);background:var(--card);border:1px solid var(--line);transition:.2s}
 .status-chip:hover{border-color:var(--line2)}
 .status-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .status-chip.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
@@ -68,53 +54,41 @@ svg{display:block}
 .status-chip.dirty .dot{background:var(--acc)}
 .status-chip.saving .dot{background:var(--acc);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:9px 16px;border-radius:12px;font-size:14px;font-weight:600;color:#fff;
-  background:linear-gradient(135deg,var(--acc2),var(--acc));
-  box-shadow:0 4px 16px rgba(124,58,237,.35);transition:.2s;white-space:nowrap;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;font-size:14px;
+  font-weight:600;color:#fff;background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 4px 16px rgba(37,99,235,.32);
+  transition:.2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
 .btn:active{transform:translateY(0)}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
-.btn svg{width:16px;height:16px}
+.btn svg{width:15px;height:15px}
 .btn.ghost{background:var(--card2);border:1px solid var(--line2);box-shadow:none;color:var(--txt)}
 .btn.ghost:hover{border-color:var(--acc)}
 .btn.danger{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 4px 16px rgba(239,68,68,.3)}
 .btn.ghost.danger{background:transparent;border-color:#7f1d1d;color:#f87171;box-shadow:none}
-.btn.tiny{padding:5px 11px;font-size:12px;border-radius:9px}
+.btn.tiny{padding:5px 11px;font-size:12px;border-radius:8px}
 .btn.wide{width:100%}
-.ibtn{
-  width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;
-  border-radius:10px;color:var(--mut);transition:.15s;
-}
+.ibtn{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;color:var(--mut);transition:.15s}
 .ibtn:hover{background:var(--card2);color:var(--txt)}
 .ibtn.danger:hover{background:rgba(239,68,68,.15);color:#f87171}
 .ibtn svg{width:18px;height:18px}
-.editor-btn.on{background:linear-gradient(135deg,#059669,#22c55e);box-shadow:0 4px 16px rgba(34,197,94,.3)}
-.banner{
-  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-  padding:8px 16px;font-size:13px;color:#fbbf24;
-  background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.3);
-}
+.editor-btn.on{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 4px 16px rgba(52,211,153,.3)}
+.banner{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px;color:var(--warn);
+  background:rgba(251,191,36,.08);border-bottom:1px solid rgba(251,191,36,.25)}
+.banner .b-ico{display:inline-flex;color:var(--warn)}
+.banner svg{width:16px;height:16px}
 .banner-actions{display:flex;align-items:center;gap:6px}
-.tabs-wrap{
-  position:sticky;top:var(--topbar);z-index:40;
-  background:rgba(13,11,20,.82);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
+.tabs-wrap{position:sticky;top:var(--topbar);z-index:40;background:rgba(7,13,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:1240px;margin:0 auto}
-.tab{
-  flex:none;display:inline-flex;align-items:center;gap:8px;
-  padding:8px 16px;border-radius:12px;font-size:14px;font-weight:600;
-  color:var(--mut);border:1px solid transparent;transition:.2s;
-}
-.tab:hover{background:#1c1830;color:var(--txt)}
-.tab.active{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.4)}
-.tab-plus{border:1px dashed var(--line2);color:var(--acc);min-width:40px;justify-content:center;font-size:17px}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;font-size:14px;font-weight:600;
+  color:var(--mut);border:1px solid transparent;transition:.2s}
+.tab:hover{background:var(--card2);color:var(--txt)}
+.tab.active{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.4)}
+.tab-plus{border:1px dashed var(--line2);color:var(--acc3);min-width:40px;justify-content:center}
 .tab-plus:hover{border-color:var(--acc)}
-.tab-x{font-size:11px;opacity:.75;padding:2px 4px;border-radius:6px}
-.tab-x:hover{color:#fca5a5;background:rgba(0,0,0,.25)}
+.tab-plus svg{width:16px;height:16px}
+.tab-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;opacity:.7}
+.tab-x:hover{background:rgba(0,0,0,.3);color:#fca5a5}
+.tab-x svg{width:11px;height:11px}
 .layout{display:flex;gap:20px;align-items:flex-start;max-width:1240px;margin:0 auto;padding:20px}
 .day-view{flex:1;min-width:0}
 .addbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -122,55 +96,37 @@ svg{display:block}
 .hint{font-size:12px;color:var(--dim);margin:6px 0 14px;line-height:1.5}
 .hint code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:11px}
 .list{display:flex;flex-direction:column;gap:12px}
-.empty{
-  border:1px dashed var(--line2);border-radius:var(--r);padding:52px 24px;text-align:center;color:var(--mut);
-  animation:cardIn .4s both;
-}
-.empty .em{font-size:42px;display:block;margin-bottom:12px}
-.empty b{color:var(--txt)}
-.empty p{font-size:13px;margin-top:6px;color:var(--dim)}
-.card{
-  position:relative;display:flex;gap:14px;padding:14px;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  transition:transform .25s,border-color .25s,box-shadow .25s;
-  animation:cardIn .4s both;animation-delay:calc(var(--i)*45ms);cursor:pointer;
-}
+.empty{border:1px dashed var(--line2);border-radius:var(--r);padding:48px 24px;text-align:center;color:var(--mut);animation:cardIn .4s both}
+.empty svg{width:38px;height:38px;color:var(--dim);margin:0 auto 12px}
+.empty b{display:block;color:var(--txt);font-size:15px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--dim)}
+.card{position:relative;display:flex;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  transition:transform .25s,border-color .25s,box-shadow .25s;animation:cardIn .4s both;animation-delay:calc(var(--i)*45ms);cursor:pointer}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.card:hover{transform:translateY(-2px);border-color:rgba(168,85,247,.55);box-shadow:0 8px 26px rgba(124,58,237,.18)}
-.card.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(168,85,247,.18)}
-.thumb{
-  position:relative;width:64px;height:88px;flex:none;border-radius:10px;overflow:hidden;
-  background:linear-gradient(160deg,#2a2342,#171326);
-}
-.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--dim)}
+.card:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.5);box-shadow:0 10px 30px rgba(2,8,20,.5)}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.thumb{position:relative;width:56px;height:80px;flex:none;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#16233c,#0c1424)}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--dim)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cbody{flex:1;min-width:0;display:flex;flex-direction:column}
 .crow{display:flex;align-items:center;gap:10px}
 .crow.bottom{margin-top:10px;flex-wrap:wrap}
-.title{font-size:16px;font-weight:700;line-height:1.35;color:var(--txt);text-decoration:none;word-break:break-word;flex:1;min-width:0}
-a.title:hover{color:var(--acc)}
+.title{font-size:15.5px;font-weight:700;line-height:1.35;color:var(--txt);text-decoration:none;word-break:break-word;flex:1;min-width:0}
+a.title:hover{color:var(--acc3)}
 .cactions{margin-left:auto;display:flex;gap:2px;flex:none}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--card2);border-radius:999px;padding:5px 11px;
-  font-size:13px;color:#cfc7e6;white-space:nowrap;
-}
-.fld{
-  display:inline-flex;align-items:center;gap:5px;
-  background:#171326;border:1px solid var(--line);border-radius:10px;padding:3px 9px;transition:.15s;
-}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:8px;
+  padding:5px 10px;font-size:12.5px;color:#c3d0e8;white-space:nowrap}
+.chip svg{width:14px;height:14px;color:var(--acc3);flex:none}
+.fld{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:3px 9px;transition:.15s}
 .fld:focus-within{border-color:var(--acc)}
-.fld>span{font-size:13px}
+.fld svg{width:14px;height:14px;color:var(--dim);flex:none}
 .fld i{font-style:normal;color:var(--dim)}
 .fld .inp{border:none;background:transparent;padding:5px 2px;box-shadow:none}
 .fld .inp:focus{box-shadow:none}
-.inp{
-  background:var(--bg2);border:1px solid #322a4a;border-radius:10px;
-  padding:8px 11px;color:var(--txt);font-size:14px;width:100%;transition:.15s;
-}
-.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(168,85,247,.18)}
-.inp.invalid{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(239,68,68,.2)!important}
+.inp{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;color:var(--txt);font-size:14px;width:100%;transition:.15s}
+.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(59,130,246,.22)}
+.inp.invalid{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(248,113,113,.2)!important}
 .inp::placeholder{color:var(--dim)}
 .title-inp{flex:1;min-width:120px;font-weight:600;font-size:15px}
 .num{width:62px;text-align:center}
@@ -178,60 +134,49 @@ a.title:hover{color:var(--acc)}
 .speed-inp{width:80px;text-align:center}
 select.inp{appearance:auto}
 .epbtn svg{width:14px;height:14px}
-.prog{position:relative;flex:1;min-width:70px;height:6px;border-radius:6px;background:#2a2342;overflow:hidden}
+.prog{position:relative;flex:1;min-width:70px;height:6px;border-radius:6px;background:#16233d;overflow:hidden}
 .prog i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .3s}
-.prog .pw{background:#4c3a78}
-.prog .pm{background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.prog .pw{background:#2b4a7a}
+.prog .pm{background:linear-gradient(90deg,var(--acc),var(--acc3))}
 .links{display:flex;align-items:center;gap:7px;margin-left:auto}
-.lk{
-  width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border-radius:50%;color:#fff;font-weight:800;font-size:14px;text-decoration:none;transition:.15s;
-}
+.lk{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:50%;
+  color:#fff;font-weight:800;font-size:14px;text-decoration:none;transition:.15s}
 .lk:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .lk svg{width:16px;height:16px}
-.lk.anixart{background:linear-gradient(135deg,#5b8cff,#a855f7)}
-.lk.aninet{background:linear-gradient(135deg,#06b6d4,#10b981)}
+.lk.anixart{background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.lk.aninet{background:linear-gradient(135deg,#0891b2,#22d3ee)}
 .lk.telegram{background:#2AABEE}
 .lk.off{background:var(--card2);color:var(--dim);border:1px dashed var(--line2);cursor:default}
 .lk.off:hover{transform:none;filter:none}
 button.lk.off{cursor:pointer}
 button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
-.lk.wide{width:auto;flex:1;height:40px;border-radius:12px;padding:0 12px}
+.lk.wide{width:auto;flex:1;height:40px;border-radius:11px;padding:0 12px}
 .lk.wide b{font-size:13px;font-weight:600}
-.loadov{position:absolute;inset:0;border-radius:inherit;background:rgba(13,11,20,.55);display:flex;align-items:center;justify-content:center;z-index:2}
-.spin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(168,85,247,.25);border-top-color:var(--acc);animation:rot .8s linear infinite}
+.loadov{position:absolute;inset:0;border-radius:inherit;background:rgba(7,13,26,.6);display:flex;align-items:center;justify-content:center;z-index:2}
+.spin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(59,130,246,.25);border-top-color:var(--acc);animation:rot .8s linear infinite}
 .spin.big{width:30px;height:30px;position:absolute;top:50%;left:50%;margin:-15px 0 0 -15px}
 @keyframes rot{to{transform:rotate(360deg)}}
-.sidebar{
-  display:none;width:340px;flex:none;position:sticky;
-  top:calc(var(--topbar) + var(--tabs) + 14px);
-  max-height:calc(100vh - var(--topbar) - var(--tabs) - 28px);overflow:auto;
-  background:#171326;border:1px solid var(--line);border-radius:18px;padding:16px;
-  flex-direction:column;gap:12px;
-}
+.sidebar{display:none;width:340px;flex:none;position:sticky;top:calc(var(--topbar) + var(--tabs) + 14px);
+  max-height:calc(100vh - var(--topbar) - var(--tabs) - 28px);overflow:auto;background:#0c1424;border:1px solid var(--line);
+  border-radius:16px;padding:16px;flex-direction:column;gap:12px}
 .sidebar.open{display:flex;animation:sbIn .3s ease}
 @keyframes sbIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 .sb-head{display:flex;align-items:center;justify-content:space-between}
-.sb-head h3{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-.sb-cover{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#2a2342,#171326)}
+.sb-head h3{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.sb-cover{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#16233c,#0c1424)}
 .sb-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sb-cover .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:var(--dim)}
+.sb-cover .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--dim)}
 .sb-row{display:flex;gap:8px;align-items:center}
 .sb-title{font-size:18px;font-weight:800;line-height:1.3;word-break:break-word}
 .sb-chips{display:flex;flex-wrap:wrap;gap:6px}
 .sb-speed{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
 .sb-speed .inp:disabled{opacity:.6}
 .sb-links{display:flex;gap:8px}
-.backdrop{position:fixed;inset:0;background:rgba(6,4,12,.6);z-index:55;display:none}
-.overlay{
-  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:rgba(6,4,12,.72);backdrop-filter:blur(4px);animation:fadeIn .2s;
-}
+.backdrop{position:fixed;inset:0;background:rgba(4,8,16,.6);z-index:55;display:none}
+.overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,8,16,.72);backdrop-filter:blur(4px);animation:fadeIn .2s}
 @keyframes fadeIn{from{opacity:0}}
-.modal{
-  background:#1b1728;border:1px solid var(--line2);border-radius:18px;padding:22px;
-  width:min(460px,100%);max-height:88vh;overflow:auto;animation:pop .22s ease;
-}
+.modal{background:#0d1526;border:1px solid var(--line2);border-radius:16px;padding:22px;width:min(460px,100%);max-height:88vh;overflow:auto;animation:pop .22s ease}
 .modal.wide{width:min(560px,100%)}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}}
 .m-title{font-size:17px;font-weight:700;margin-bottom:12px}
@@ -248,19 +193,13 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
 .ep-top label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}
 .ep-top .inp{width:90px}
 .epgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;max-height:320px;overflow:auto;padding:2px}
-.ep{
-  height:40px;border-radius:10px;background:var(--card2);border:1px solid var(--line);
-  color:#cfc7e6;font-size:13px;font-weight:600;transition:.15s;
-}
+.ep{height:40px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:#c3d0e8;font-size:13px;font-weight:600;transition:.15s}
 .ep:hover{border-color:var(--acc)}
-.ep.aired:not(.on){border-color:#5b4a8a}
-.ep.on{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.4)}
+.ep.aired:not(.on){border-color:#2b4a7a}
+.ep.on{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.4)}
 .toasts{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(360px,90vw)}
-.toast{
-  background:#241e38;border:1px solid var(--line2);border-left:3px solid var(--acc);
-  border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.4;
-  box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tIn .3s ease;transition:opacity .35s,transform .35s;
-}
+.toast{background:#0e1626;border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:11px;padding:11px 14px;font-size:13px;
+  line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tIn .3s ease;transition:opacity .35s,transform .35s}
 .toast.success{border-left-color:var(--ok)}
 .toast.error{border-left-color:var(--err)}
 .toast.warn{border-left-color:var(--warn)}
@@ -270,16 +209,12 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
 .foot a{color:var(--mut)}
 @media (max-width:900px){
   .layout{display:block;padding:14px}
-  .sidebar{
-    display:flex!important;position:fixed;right:0;top:0;bottom:0;z-index:60;
-    width:min(360px,92vw);max-height:none;border-radius:18px 0 0 18px;
-    transform:translateX(105%);transition:transform .3s ease;animation:none!important;
-    box-shadow:-16px 0 44px rgba(0,0,0,.5);
-  }
+  .sidebar{display:flex!important;position:fixed;right:0;top:0;bottom:0;z-index:60;width:min(360px,92vw);max-height:none;
+    border-radius:16px 0 0 16px;transform:translateX(105%);transition:transform .3s ease;animation:none!important;box-shadow:-16px 0 44px rgba(0,0,0,.5)}
   .sidebar.open{transform:none}
   #backdrop:not(.hidden){display:block}
   body.drawer{overflow:hidden}
-  .thumb{width:52px;height:74px}
+  .thumb{width:50px;height:72px}
   .brand small{display:none}
   .addbar .inp{flex:1 1 100%}
   .set-3{grid-template-columns:1fr}
@@ -293,16 +228,14 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
   .title{font-size:15px}
   .links{margin-left:0}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></div>
-    <div><h1>AniSchedule</h1><small>расписание аниме · стиль Anixart</small></div>
+    <div><h1>AniSchedule</h1><small>расписание аниме</small></div>
   </div>
   <div class="top-actions">
     <button id="statusChip" class="status-chip" type="button"></button>
@@ -311,7 +244,8 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
   </div>
 </header>
 <div id="tokenBanner" class="banner hidden">
-  <span>⚠️ Токен GitHub не задан — изменения сохраняются только в этом браузере (localStorage).</span>
+  <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+  <span>Токен GitHub не задан — изменения сохраняются только в этом браузере (localStorage).</span>
   <span class="banner-actions">
     <button id="bannerSettings" class="btn tiny" type="button">Настроить</button>
     <button id="bannerClose" class="ibtn" type="button" aria-label="Скрыть предупреждение">✕</button>
@@ -335,8 +269,7 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
 </datalist>
 <footer class="foot">
   Данные: <code>config.json</code> в репозитории
-  <a href="https://github.com/easter-team/my-anixart-schedule" target="_blank" rel="noopener">easter-team/my-anixart-schedule</a> · GitHub Pages<br>
-  Автозагрузка метаданных Anixart/Aninet через публичный CORS-прокси — временное решение.
+  <a href="https://github.com/easter-team/my-anixart-schedule" target="_blank" rel="noopener">easter-team/my-anixart-schedule</a> · GitHub Pages
 </footer>
 <noscript><p style="text-align:center;padding:20px">Для работы приложения нужен JavaScript.</p></noscript>
 <script>
@@ -433,12 +366,17 @@ const I={
   check:svg('<path d="M20 6 9 17l-5-5"/>'),
   eye:svg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'),
   plane:svg('<path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.6 7c.4-.3-.1-.5-.6-.2L7.7 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4L20.6 3.2c.8-.3 1.5.2 1.3 1.4z"/>',true),
-  play:svg('<path d="M6 4l14 8-14 8z"/>',true)
+  mic:svg('<path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/>'),
+  clock:svg('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  gauge:svg('<path d="m12 14 3.5-3.5"/><path d="M20.3 17a9 9 0 1 0-16.6 0"/>'),
+  layers:svg('<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'),
+  moon:svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>'),
+  plus:svg('<path d="M12 5v14M5 12h14"/>')
 };
 
 /* ================= state ================= */
 const LS={token:'anixsched:token',settings:'anixsched:settings',local:'anixsched:local',banner:'anixsched:banner'};
-const DEF_SET={owner:'easter-team',repo:'my-anixart-schedule',branch:'main',path:'config.json'};
+const DEF_SET={owner:'easter-team',repo:'my-anixart-schedule',branch:'main',path:'config.json',proxy:''};
 let settings=Object.assign({},DEF_SET);
 try{Object.assign(settings,JSON.parse(localStorage.getItem(LS.settings)||'{}'));}catch(e){}
 let token=localStorage.getItem(LS.token)||'';
@@ -471,7 +409,7 @@ async function saveNow(){
     if(token){
       await ghPut();
       dirty=false;persistLocal();saveState='sync';
-      toast('Сохранено ✓','success');
+      toast('Сохранено на GitHub','success');
     }else{
       persistLocal();saveState='local';
       const now=Date.now();
@@ -543,66 +481,120 @@ async function loadConfig(){
   activeDayId=config.days[idx].id;
 }
 
-/* ================= metadata (Anixart / Aninet) ================= */
-async function fetchTimeout(url,ms){
+/* ================= metadata: Anixart API / og-теги / прокси ================= */
+function fetchTimeout(url,ms){
   const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
-  try{return await fetch(url,{signal:c.signal,cache:'no-store'});}finally{clearTimeout(t);}
+  return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t));
 }
-async function fetchHtml(url){
-  // Публичные CORS-прокси — ВРЕМЕННОЕ решение: могут быть недоступны или медленны.
-  const sources=[
-    {u:url,via:'direct'},
-    {u:'https://api.allorigins.win/raw?url='+encodeURIComponent(url),via:'proxy'},
-    {u:'https://corsproxy.io/?url='+encodeURIComponent(url),via:'proxy'}
-  ];
-  let lastErr='сеть/CORS';
-  for(const s of sources){
-    try{
-      const r=await fetchTimeout(s.u,12000);
-      if(!r.ok){lastErr='HTTP '+r.status;continue;}
-      const t=await r.text();
-      if(t&&t.length>80&&/<\w|<!doctype/i.test(t))return {text:t,via:s.via};
-      lastErr='пустой ответ';
-    }catch(e){lastErr=e.name==='AbortError'?'таймаут':(e.message||'CORS');}
-  }
-  throw new Error(lastErr);
+async function fetchText(url,ms){
+  const r=await fetchTimeout(url,ms||10000);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return await r.text();
 }
-function parseMeta(html,url){
-  const out={title:'',cover:'',watched:0,total:0};
-  let doc=null;
-  try{doc=new DOMParser().parseFromString(html,'text/html');}catch(e){}
-  const meta=sel=>{try{const el=doc&&doc.querySelector(sel);return el?(el.getAttribute('content')||'').trim():'';}catch(e){return '';}};
-  let title=meta('meta[property="og:title"]')||meta('meta[name="twitter:title"]')||'';
-  if(!title&&doc){
-    const h1=doc.querySelector('h1');
-    title=((h1&&h1.textContent)||doc.title||'').trim();
-  }
-  title=title
+function extractJson(t){
+  if(!t)return null;
+  try{return JSON.parse(t);}catch(e){}
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1));}catch(e){}}
+  return null;
+}
+function cleanTitle(s){
+  return String(s||'')
     .replace(/\s*[|｜]\s*(anixart|aninet|аниксарт|анинет).*$/i,'')
-    .replace(/\s*[-–—]\s*(anixart|aninet).*$/i,'')
+    .replace(/\s*[-–—]\s*(anixart|aninet|аниксарт|анинет).*$/i,'')
     .replace(/\s*смотреть\s+онлайн.*$/i,'')
     .replace(/^аниме\s+/i,'').trim();
-  out.title=title;
-  let cover=meta('meta[property="og:image"]')||meta('meta[name="twitter:image"]')||'';
-  if(cover){try{out.cover=new URL(cover,url).href;}catch(e){out.cover=safeUrl(cover);}}
-  const desc=meta('meta[property="og:description"]')||meta('meta[name="description"]')||'';
-  let body='';try{body=(doc&&doc.body&&doc.body.textContent)||'';}catch(e){}
-  const hay=(desc+' \n '+body).replace(/\s+/g,' ').slice(0,200000);
+}
+function episodesFromText(t){
+  const hay=String(t||'').replace(/\s+/g,' ').slice(0,200000);
   const pats=[
     /(\d{1,4})\s*(?:\/|из|of)\s*(\d{1,4})\s*(?:сери\w*|эпизод\w*|episodes?)/i,
     /(?:сери\w*|эпизод\w*|episodes?)\s*[:\-–]?\s*(\d{1,4})\s*(?:\/|из|of)\s*(\d{1,4})/i,
+    /"episodes?_released"\s*:\s*(\d{1,4}).{0,120}?"episodes?_total"\s*:\s*(\d{1,4})/i,
     /(?:сери\w*|эпизод\w*|episodes?)\s*[:\-–]?\s*(\d{1,4})(?!\s*(?:\/|из|of|\d))/i
   ];
   for(let i=0;i<pats.length;i++){
     const m=hay.match(pats[i]);
-    if(m){
-      if(i<2){out.watched=+m[1];out.total=+m[2];}
-      else out.watched=+m[1];
-      break;
-    }
+    if(m)return {watched:+m[1],total:i<3?+m[2]:0};
   }
-  if(out.total&&out.watched>out.total)out.watched=out.total;
+  return {watched:0,total:0};
+}
+function proxyChain(){
+  const list=[];
+  if(settings.proxy&&settings.proxy.indexOf('{url}')>=0)
+    list.push({name:'custom',wrap:u=>settings.proxy.split('{url}').join(encodeURIComponent(u))});
+  list.push({name:'allorigins',wrap:u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)});
+  list.push({name:'codetabs',wrap:u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)});
+  list.push({name:'jina',wrap:u=>'https://r.jina.ai/'+u,jina:true});
+  return list;
+}
+function anixartId(url){
+  const s=String(url);
+  const m=s.match(/(?:release|releases)\/(\d+)/i)||s.match(/[?&#]id=(\d+)/);
+  return m?m[1]:null;
+}
+function mapAnixart(j){
+  const r=j&&j.release;
+  if(!r||!(r.title_ru||r.title_original))throw new Error('пустой ответ API');
+  return {title:String(r.title_ru||r.title_original).trim(),cover:safeUrl(r.image),
+    watched:toInt(r.episodes_released),total:toInt(r.episodes_total)};
+}
+async function metaAnixart(id){
+  const mk=api=>{
+    const arr=[()=>fetchText(api).then(t=>mapAnixart(extractJson(t)))];
+    proxyChain().forEach(p=>arr.push(()=>fetchText(p.wrap(api),12000).then(t=>mapAnixart(extractJson(t)))));
+    return arr;
+  };
+  try{return await Promise.any(mk('https://api.anixart.tv/release/'+id));}
+  catch(e){return await Promise.any(mk('https://api.anixart.app/release/'+id));}
+}
+function parseMeta(html,url){
+  const out={title:'',cover:'',watched:0,total:0};
+  let doc=null;try{doc=new DOMParser().parseFromString(html,'text/html');}catch(e){}
+  const meta=sel=>{try{const el=doc&&doc.querySelector(sel);return el?(el.getAttribute('content')||'').trim():'';}catch(e){return '';}};
+  let title=meta('meta[property="og:title"]')||meta('meta[name="twitter:title"]')||'';
+  if(!title&&doc){const h1=doc.querySelector('h1');title=((h1&&h1.textContent)||doc.title||'').trim();}
+  out.title=cleanTitle(title);
+  let cover=meta('meta[property="og:image"]')||meta('meta[name="twitter:image"]')||'';
+  if(cover){try{out.cover=new URL(cover,url).href;}catch(e){out.cover=safeUrl(cover);}}
+  const desc=meta('meta[property="og:description"]')||meta('meta[name="description"]')||'';
+  let body='';try{body=(doc&&doc.body&&doc.body.textContent)||'';}catch(e){}
+  const ep=episodesFromText(desc+' \n '+body+' \n '+html.slice(0,150000));
+  out.watched=ep.watched;out.total=ep.total;
   return out;
+}
+function parseJina(t){
+  const out={title:'',cover:'',watched:0,total:0};
+  const tm=t.match(/^Title:\s*(.+)$/m);
+  out.title=cleanTitle(tm?tm[1]:'');
+  const im=t.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/i);
+  if(im&&/\.(jpe?g|png|webp)/i.test(im[1]))out.cover=im[1];
+  const ep=episodesFromText(t);out.watched=ep.watched;out.total=ep.total;
+  if(!out.title&&!out.cover)throw new Error('пустой ответ');
+  return out;
+}
+async function metaMicrolink(url){
+  const j=extractJson(await fetchText('https://api.microlink.io/?url='+encodeURIComponent(url),12000));
+  const d=j&&j.data;
+  if(!d||(!d.title&&!(d.image&&d.image.url)))throw new Error('нет метаданных');
+  const ep=episodesFromText(d.description||'');
+  return {title:cleanTitle(d.title||''),cover:safeUrl(d.image&&d.image.url),watched:ep.watched,total:ep.total};
+}
+async function metaHtml(url){
+  const tryHtml=async u=>{
+    const t=await fetchText(u,12000);
+    if(!/<html|<meta|<!doctype/i.test(t))throw new Error('не HTML');
+    const m=parseMeta(t,u);
+    if(!m.title&&!m.cover)throw new Error('нет метатегов');
+    return m;
+  };
+  const arr=[()=>tryHtml(url)];
+  proxyChain().forEach(p=>{
+    if(p.jina)arr.push(()=>fetchText(p.wrap(url),15000).then(parseJina));
+    else arr.push(()=>tryHtml(p.wrap(url)));
+  });
+  arr.push(()=>metaMicrolink(url));
+  return await Promise.any(arr);
 }
 async function refetch(a,urlOverride){
   const url=urlOverride||a.links.anixart||a.links.aninet;
@@ -610,25 +602,28 @@ async function refetch(a,urlOverride){
   if(fetching.has(a.id))return;
   fetching.add(a.id);renderList();renderSidebar();
   try{
-    const r=await fetchHtml(url);
-    const meta=parseMeta(r.text,url);
+    let meta=null;
+    let host='';try{host=new URL(url).hostname.toLowerCase();}catch(e){}
+    const id=anixartId(url);
+    if(id&&host.indexOf('anixart')>=0){
+      try{meta=await metaAnixart(id);}catch(e){meta=await metaHtml(url);}
+    }else{
+      meta=await metaHtml(url);
+    }
     const got=[];
     if(meta.title&&(!a.title||a.title==='Загрузка…'||a.title==='Новое аниме'||a.title==='Без названия')){a.title=meta.title;got.push('название');}
     if(meta.cover&&!a.cover){a.cover=meta.cover;got.push('обложка');}
     if(meta.watched&&!a.episodesWatched){a.episodesWatched=meta.watched;got.push('вышедшие серии');}
-    if(meta.total&&!a.episodesTotal){
-      a.episodesTotal=meta.total;
-      if(a.episodesWatched>meta.total)a.episodesWatched=meta.total;
-      got.push('всего серий');
-    }
+    if(meta.total&&!a.episodesTotal){a.episodesTotal=meta.total;got.push('всего серий');}
+    if(a.episodesTotal>0&&a.episodesWatched>a.episodesTotal)a.episodesWatched=a.episodesTotal;
     if(!a.title||a.title==='Загрузка…')a.title='Новое аниме';
     touch();
-    if(got.length)toast('Загружено: '+got.join(', ')+(r.via!=='direct'?' (через CORS-прокси)':''),'success');
-    else toast('Данные на странице не найдены — заполните поля вручную','warn');
+    if(got.length)toast('Загружено: '+got.join(', '),'success');
+    else toast('Данные не найдены — заполните поля вручную','warn');
   }catch(e){
     if(a.title==='Загрузка…')a.title='Новое аниме';
     touch();
-    toast('Не удалось загрузить ('+e.message+') — заполните вручную','error');
+    toast('Не удалось загрузить. Проверьте ссылку или укажите свой CORS-прокси в настройках','error');
   }finally{
     fetching.delete(a.id);renderList();renderSidebar();
   }
@@ -663,21 +658,21 @@ function renderTabs(){
     const custom=!/^day-\d+$/.test(d.id);
     return '<button class="tab'+(act?' active':'')+'" role="tab" aria-selected="'+act+'" data-day="'+esc(d.id)+'">'
       +'<span>'+esc(d.name)+'</span>'
-      +(editMode&&custom?'<span class="tab-x" data-del-day="'+esc(d.id)+'" title="Удалить вкладку">✕</span>':'')
+      +(editMode&&custom?'<span class="tab-x" data-del-day="'+esc(d.id)+'" title="Удалить вкладку">'+I.x+'</span>':'')
       +'</button>';
-  }).join('')+'<button class="tab tab-plus" id="addTab" title="Добавить вкладку" aria-label="Добавить вкладку">＋</button>';
+  }).join('')+'<button class="tab tab-plus" id="addTab" title="Добавить вкладку" aria-label="Добавить вкладку">'+I.plus+'</button>';
 }
 function renderToolbar(){
   const el=$('#toolbar');
   if(!editMode){el.innerHTML='';return;}
   el.innerHTML=
     '<div class="addbar">'
-    +'<input id="addUrl" class="inp" type="url" placeholder="Ссылка Anixart / Aninet → автозагрузка обложки, названия и серий" autocomplete="off">'
+    +'<input id="addUrl" class="inp" type="url" placeholder="Ссылка Anixart / Aninet — обложка, название и серии подтянутся сами" autocomplete="off">'
     +'<button class="btn" data-act="add-url">Добавить</button>'
-    +'<button class="btn ghost" data-act="add-empty" title="Создать пустую карточку">＋ вручную</button>'
-    +'<button class="btn ghost" data-act="rename-day" title="Переименовать вкладку">✎</button>'
+    +'<button class="btn ghost" data-act="add-empty" title="Создать пустую карточку">'+I.plus+'Вручную</button>'
+    +'<button class="btn ghost" data-act="rename-day" title="Переименовать вкладку">'+I.pencil+'</button>'
     +'</div>'
-    +'<p class="hint">Автозагрузка метаданных использует публичный CORS-прокси (allorigins) — <b>временное решение</b>. Если источник недоступен, заполните поля вручную.</p>';
+    +'<p class="hint">Anixart: данные берутся из официального API по ID релиза. Если публичные прокси лежат — укажите свой CORS-прокси в настройках.</p>';
 }
 function linkBtn(a,key){
   const url=a.links[key];
@@ -702,14 +697,14 @@ function cardHTML(a,i){
       :'<span class="title">'+esc(title)+'</span>');
   const cover=a.cover?'<img src="'+esc(a.cover)+'" alt="" loading="lazy" onerror="this.remove()">':'';
   const metaHtml=editMode
-    ?'<label class="fld"><span>🎙</span><input class="inp" data-field="voice" value="'+esc(a.voice)+'" placeholder="Озвучка / студия" style="width:150px"></label>'
-    +'<label class="fld"><span>🕒</span><input class="inp time-inp" data-field="time" value="'+esc(a.time)+'" placeholder="HH:MM" inputmode="numeric"></label>'
-    +'<label class="fld"><span>⏩</span><input class="inp speed-inp" data-field="playbackSpeed" list="speedList" value="'+esc(fmtSpeed(a.playbackSpeed))+'" title="Скорость плеера"></label>'
-    +'<label class="fld eps"><span>📺</span><input class="inp num" data-field="episodesWatched" type="number" min="0" max="9999" value="'+watched+'" title="Вышло серий"><i>/</i><input class="inp num" data-field="episodesTotal" type="number" min="0" max="9999" value="'+total+'" title="Всего серий"></label>'
-    :'<span class="chip">🎙 '+esc(a.voice||'—')+'</span>'
-    +'<span class="chip">🕒 '+esc(a.time||'—:—')+'</span>'
-    +'<span class="chip">⏩ '+esc(fmtSpeed(a.playbackSpeed))+'</span>'
-    +'<span class="chip">📺 '+watched+' / '+(total||'?')+'</span>';
+    ?'<label class="fld">'+I.mic+'<input class="inp" data-field="voice" value="'+esc(a.voice)+'" placeholder="Озвучка / студия" style="width:150px"></label>'
+    +'<label class="fld">'+I.clock+'<input class="inp time-inp" data-field="time" value="'+esc(a.time)+'" placeholder="HH:MM" inputmode="numeric"></label>'
+    +'<label class="fld">'+I.gauge+'<input class="inp speed-inp" data-field="playbackSpeed" list="speedList" value="'+esc(fmtSpeed(a.playbackSpeed))+'" title="Скорость плеера"></label>'
+    +'<label class="fld eps">'+I.layers+'<input class="inp num" data-field="episodesWatched" type="number" min="0" max="9999" value="'+watched+'" title="Вышло серий"><i>/</i><input class="inp num" data-field="episodesTotal" type="number" min="0" max="9999" value="'+total+'" title="Всего серий"></label>'
+    :'<span class="chip">'+I.mic+esc(a.voice||'—')+'</span>'
+    +'<span class="chip">'+I.clock+esc(a.time||'—:—')+'</span>'
+    +'<span class="chip">'+I.gauge+esc(fmtSpeed(a.playbackSpeed))+'</span>'
+    +'<span class="chip">'+I.layers+watched+' / '+(total||'?')+'</span>';
   return '<article class="card'+(a.id===selectedId?' sel':'')+'" data-id="'+esc(a.id)+'" style="--i:'+Math.min(i,10)+'" tabindex="0">'
     +'<div class="thumb" data-act="info" title="Подробнее"><span class="ph">'+esc((title.trim().charAt(0)||'?').toUpperCase())+'</span>'+cover+'</div>'
     +'<div class="cbody">'
@@ -733,7 +728,7 @@ function renderList(){
   const day=getDay();sortDay(day);
   const el=$('#list');
   if(!day.anime.length){
-    el.innerHTML='<div class="empty"><span class="em">🌙</span>В «<b>'+esc(day.name)+'</b>» пока пусто.'
+    el.innerHTML='<div class="empty">'+I.moon+'<b>«'+esc(day.name)+'» — пока пусто</b>'
       +'<p>'+(editMode?'Вставьте ссылку Anixart/Aninet выше или добавьте карточку вручную.':'Включите «Редактор», чтобы добавить аниме.')+'</p></div>';
     return;
   }
@@ -759,10 +754,10 @@ function renderSidebar(){
     +(editMode?'<div class="sb-row"><input class="inp" data-sfield="cover" placeholder="URL обложки (https://…)" value="'+esc(a.cover)+'"><button class="ibtn" data-sact="refetch" title="Подтянуть данные из Anixart/Aninet">'+I.refresh+'</button></div>':'')
     +'<h2 class="sb-title">'+esc(a.title||'Без названия')+'</h2>'
     +'<div class="sb-chips">'
-    +'<span class="chip">📺 '+watched+' / '+(total||'?')+' серий</span>'
-    +'<span class="chip">🕒 '+esc(a.time||'время не указано')+'</span>'
-    +(a.voice?'<span class="chip">🎙 '+esc(a.voice)+'</span>':'')
-    +'<span class="chip">✓ отмечено '+a.markedEpisodes.length+'</span>'
+    +'<span class="chip">'+I.layers+watched+' / '+(total||'?')+' серий</span>'
+    +'<span class="chip">'+I.clock+esc(a.time||'время не указано')+'</span>'
+    +(a.voice?'<span class="chip">'+I.mic+esc(a.voice)+'</span>':'')
+    +'<span class="chip">'+I.check+'отмечено '+a.markedEpisodes.length+'</span>'
     +'</div>'
     +'<label class="sb-speed"><span>Скорость плеера</span><input class="inp" data-sfield="playbackSpeed" list="speedList" value="'+esc(fmtSpeed(a.playbackSpeed))+'"'+(editMode?'':' disabled')+'></label>'
     +'<div class="sb-links">'+['anixart','aninet','telegram'].map(k=>{
@@ -771,7 +766,7 @@ function renderSidebar(){
         ?'<a class="lk '+k+' wide" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'<b>'+names[k]+'</b></a>'
         :'<span class="lk '+k+' wide off">'+inner+'<b>'+names[k]+'</b></span>';
     }).join('')+'</div>'
-    +'<button class="btn ghost wide" data-sact="episodes">'+I.check+' Отметить серии</button>'
+    +'<button class="btn ghost wide" data-sact="episodes">'+I.check+'Отметить серии</button>'
     +'<button class="btn wide" data-sact="close">Закрыть</button>';
 }
 function renderAll(){
@@ -869,7 +864,7 @@ function linkModal(a,key){
     +(canFetch?'<p class="hint">Для Anixart/Aninet можно подтянуть обложку, название и счётчик серий.</p>':'')
     +'<div class="m-actions wrap">'
     +'<button class="btn ghost" data-m="open">Открыть ↗</button>'
-    +(canFetch?'<button class="btn ghost" data-m="fetch">⤓ Подтянуть данные</button>':'')
+    +(canFetch?'<button class="btn ghost" data-m="fetch">Подтянуть данные</button>':'')
     +'<button class="btn" data-m="save">Сохранить</button></div>');
   const inp=$('#linkUrl',m);inp.focus();
   const read=()=>{
@@ -946,7 +941,7 @@ function episodesModal(a){
   });
 }
 function settingsModal(){
-  const m=openModal('<h3 class="m-title">⚙ Настройки</h3><div class="set-grid">'
+  const m=openModal('<h3 class="m-title">Настройки</h3><div class="set-grid">'
     +'<label class="set-f"><span>GitHub токен (Personal Access Token)</span>'
     +'<div class="tokrow"><input id="setToken" class="inp" type="password" placeholder="github_pat_… / ghp_…" value="'+esc(token)+'" autocomplete="off">'
     +'<button class="ibtn" data-m="eye" title="Показать/скрыть">'+I.eye+'</button></div></label>'
@@ -956,18 +951,20 @@ function settingsModal(){
     +'<label class="set-f"><span>Репозиторий</span><input id="setRepo" class="inp" value="'+esc(settings.repo)+'"></label>'
     +'<label class="set-f"><span>Ветка</span><input id="setBranch" class="inp" value="'+esc(settings.branch)+'"></label>'
     +'</div>'
+    +'<label class="set-f"><span>Свой CORS-прокси (необязательно)</span><input id="setProxy" class="inp" placeholder="https://my-worker.workers.dev/?url={url}" value="'+esc(settings.proxy||'')+'"></label>'
+    +'<p class="hint">Если публичные прокси недоступны — разверните бесплатный Cloudflare Worker и вставьте его URL с <code>{url}</code>. Это решает проблему загрузки данных навсегда.</p>'
     +'<div class="m-actions wrap">'
     +'<button class="btn ghost" data-m="check">Проверить токен</button>'
     +'<button class="btn ghost" data-m="push">Сохранить на GitHub</button>'
     +'<button class="btn ghost" data-m="pull">Загрузить с GitHub</button>'
     +'</div><hr class="sep">'
     +'<div class="m-actions wrap">'
-    +'<button class="btn ghost" data-m="export">⬇ Экспорт JSON</button>'
-    +'<button class="btn ghost" data-m="import">⬆ Импорт JSON</button>'
+    +'<button class="btn ghost" data-m="export">Экспорт JSON</button>'
+    +'<button class="btn ghost" data-m="import">Импорт JSON</button>'
     +'<input id="impFile" type="file" accept=".json,application/json" hidden>'
     +'<button class="btn ghost danger" data-m="reset">Сбросить локальные данные</button>'
     +'</div>'
-    +'<p class="hint">Импорт полностью заменит текущее расписание. CORS-прокси для автозагрузки метаданных — временное решение.</p>'
+    +'<p class="hint">Импорт полностью заменит текущее расписание.</p>'
     +'<div class="m-actions"><button class="btn" data-m="close">Закрыть</button></div>'
     +'</div>','wide');
   const tok=$('#setToken',m);
@@ -978,7 +975,7 @@ function settingsModal(){
     toast(token?'Токен сохранён':'Токен удалён — режим localStorage','info');
     if(token)touch();
   });
-  [['setOwner','owner'],['setRepo','repo'],['setBranch','branch']].forEach(p=>{
+  [['setOwner','owner'],['setRepo','repo'],['setBranch','branch'],['setProxy','proxy']].forEach(p=>{
     const el=$('#'+p[0],m);
     el.addEventListener('change',()=>{
       settings[p[1]]=el.value.trim()||DEF_SET[p[1]];
@@ -1015,7 +1012,7 @@ function settingsModal(){
         if(r.cfg){
           config=normConfig(r.cfg);dirty=false;persistLocal();
           activeDayId=config.days[0].id;selectedId=null;saveState='sync';
-          renderAll();toast('Загружено с GitHub ✓','success');
+          renderAll();toast('Загружено с GitHub','success');
         }else toast('config.json в репозитории не найден','warn');
       }catch(err){toast('Ошибка: '+err.message,'error');}
     }
@@ -1044,7 +1041,7 @@ function settingsModal(){
       config=normConfig(obj);
       activeDayId=config.days[0].id;selectedId=null;
       touch();renderAll();
-      toast('Импортировано ✓','success');
+      toast('Импортировано','success');
     }catch(err){toast('Импорт не удался: '+err.message,'error');}
     finally{e.target.value='';}
   });
