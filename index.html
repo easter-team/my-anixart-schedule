@@ -3,186 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#0b0b0d">
 <title>AniSchedule — моё расписание аниме</title>
-<meta name="description" content="Редактор расписания выхода аниме. GitHub Pages + config.json.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236f6ab8'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#070d1a;--bg2:#0a1120;--card:#0e1626;--card2:#141f36;
-  --line:#1d2b47;--line2:#2a3d63;--acc:#3b82f6;--acc2:#2563eb;--acc3:#60a5fa;
-  --txt:#e8eefb;--mut:#94a6c8;--dim:#5c6f92;
-  --ok:#34d399;--err:#f87171;--warn:#fbbf24;
-  --r:14px;--topbar:60px;--tabs:54px;
+  color-scheme:dark;
+  --bg:#0b0b0d;--bg2:#141416;--card2:#1c1c20;
+  --line:#232327;--line2:#2e2e34;
+  --acc:#8b87d8;--acc2:#6f6ab8;--grn:#8fd6a4;
+  --txt:#f2f2f4;--mut:#9a9aa0;--dim:#6a6a72;
+  --ok:#8fd6a4;--err:#f87171;--warn:#fbbf24;
+  --r:12px;--topbar:60px;--tabs:50px;
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--txt);min-height:100vh;
-  background:radial-gradient(1000px 520px at 85% -10%,rgba(37,99,235,.16),transparent 60%),
-             radial-gradient(800px 460px at -10% 110%,rgba(56,189,248,.07),transparent 60%),var(--bg);
-  background-attachment:fixed}
-::selection{background:rgba(59,130,246,.35)}
-button,a,input,select,label{touch-action:manipulation}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--txt);min-height:100vh;background:var(--bg)}
+::selection{background:rgba(139,135,216,.4)}
+button,a,input,select,label,textarea{touch-action:manipulation}
 .hidden{display:none!important}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-user-select:none;user-select:none}
-input,select{font:inherit}
-a{color:var(--acc3)}
+input,select,textarea{font:inherit}
+a{color:var(--acc)}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
 ::-webkit-scrollbar-track{background:transparent}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 svg{display:block}
-.topbar{position:sticky;top:0;z-index:50;height:var(--topbar);display:flex;align-items:center;gap:14px;padding:0 20px;
-  background:rgba(7,13,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:36px;height:36px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 4px 16px rgba(37,99,235,.4)}
-.logo svg{width:17px;height:17px;margin-left:2px}
-.brand h1{font-size:16px;font-weight:800;letter-spacing:.2px;color:var(--txt)}
-.brand small{display:block;font-size:11px;color:var(--dim);font-weight:500}
-.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.status-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
-  color:var(--mut);background:var(--card);border:1px solid var(--line);transition:.2s}
-.status-chip:hover{border-color:var(--line2)}
+.topbar{position:sticky;top:0;z-index:50;height:var(--topbar);display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(11,11,13,.9);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a1e}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff}
+.logo svg{width:16px;height:16px;margin-left:2px}
+.brand h1{font-size:16px;font-weight:800}
+.brand small{display:block;font-size:11px;color:var(--dim)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.status-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut);background:var(--card2);border:1px solid var(--line)}
 .status-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
-.status-chip.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.status-chip.loc .dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
-.status-chip.err .dot{background:var(--err);box-shadow:0 0 8px var(--err)}
+.status-chip.ok .dot{background:var(--ok)}
+.status-chip.loc .dot{background:var(--warn)}
+.status-chip.err .dot{background:var(--err)}
 .status-chip.dirty .dot{background:var(--acc)}
 .status-chip.saving .dot{background:var(--acc);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;font-size:14px;
-  font-weight:600;color:#fff;background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 4px 16px rgba(37,99,235,.32);
-  transition:.2s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
-.btn:active{transform:translateY(0)}
-.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--acc2),var(--acc));transition:.2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:default}
 .btn svg{width:15px;height:15px}
-.btn.ghost{background:var(--card2);border:1px solid var(--line2);box-shadow:none;color:var(--txt)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line2);color:var(--txt)}
 .btn.ghost:hover{border-color:var(--acc)}
-.btn.danger{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 4px 16px rgba(239,68,68,.3)}
-.btn.ghost.danger{background:transparent;border-color:#7f1d1d;color:#f87171;box-shadow:none}
+.btn.danger{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.btn.ghost.danger{background:transparent;border-color:#7f1d1d;color:#f87171}
 .btn.tiny{padding:5px 11px;font-size:12px;border-radius:8px}
 .btn.wide{width:100%}
-.ibtn{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;color:var(--mut);transition:.15s}
+.ibtn{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;color:var(--mut)}
 .ibtn:hover{background:var(--card2);color:var(--txt)}
-.ibtn.danger:hover{background:rgba(239,68,68,.15);color:#f87171}
 .ibtn svg{width:18px;height:18px}
-.editor-btn.on{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 4px 16px rgba(52,211,153,.3)}
-.banner{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px;color:var(--warn);
-  background:rgba(251,191,36,.08);border-bottom:1px solid rgba(251,191,36,.25)}
+.ibtn.dots svg{width:20px;height:20px}
+.editor-btn.on{background:linear-gradient(135deg,#3f9d6b,var(--grn));color:#10241a}
+.banner{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px;color:var(--warn);background:rgba(251,191,36,.08);border-bottom:1px solid rgba(251,191,36,.25)}
 .banner .b-ico{display:inline-flex;color:var(--warn)}
 .banner svg{width:16px;height:16px}
 .banner-actions{display:flex;align-items:center;gap:6px}
-.tabs-wrap{position:sticky;top:var(--topbar);z-index:40;background:rgba(7,13,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:1240px;margin:0 auto}
-.tab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;font-size:14px;font-weight:600;
-  color:var(--mut);border:1px solid transparent;transition:.2s}
-.tab:hover{background:var(--card2);color:var(--txt)}
-.tab.active{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.4)}
-.tab-plus{border:1px dashed var(--line2);color:var(--acc3);min-width:40px;justify-content:center}
-.tab-plus:hover{border-color:var(--acc)}
+.tabs-wrap{position:sticky;top:var(--topbar);z-index:40;background:rgba(11,11,13,.9);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a1e}
+.tabs{display:flex;align-items:center;overflow-x:auto;padding:0 16px;max-width:1100px;margin:0 auto}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;padding:13px 2px;margin-right:22px;font-size:15px;font-weight:600;color:var(--mut);position:relative}
+.tab:hover{color:var(--txt)}
+.tab.active{color:#fff}
+.tab.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#fff}
+.tab-plus{margin-right:0;border:1px dashed var(--line2);border-radius:10px;padding:6px 10px;color:var(--acc)}
 .tab-plus svg{width:16px;height:16px}
 .tab-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;opacity:.7}
-.tab-x:hover{background:rgba(0,0,0,.3);color:#fca5a5}
+.tab-x:hover{background:rgba(255,255,255,.1);color:#fca5a5}
 .tab-x svg{width:11px;height:11px}
-.layout{display:flex;gap:20px;align-items:flex-start;max-width:1240px;margin:0 auto;padding:20px}
+.layout{display:flex;gap:20px;align-items:flex-start;max-width:1100px;margin:0 auto;padding:16px}
 .day-view{flex:1;min-width:0}
 .addbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.addbar .inp{flex:1 1 260px}
+.addbar .inp{flex:1 1 260px;border-radius:24px;background:var(--card2);border:1px solid transparent;padding:12px 20px}
+.addbar .inp:focus{border-color:var(--acc)}
 .hint{font-size:12px;color:var(--dim);margin:6px 0 14px;line-height:1.5}
 .hint code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:11px}
-.list{display:flex;flex-direction:column;gap:12px}
+.list{display:flex;flex-direction:column;gap:4px}
 .empty{border:1px dashed var(--line2);border-radius:var(--r);padding:48px 24px;text-align:center;color:var(--mut);animation:cardIn .4s both}
 .empty svg{width:38px;height:38px;color:var(--dim);margin:0 auto 12px}
 .empty b{display:block;color:var(--txt);font-size:15px;margin-bottom:6px}
 .empty p{font-size:13px;color:var(--dim)}
-.card{position:relative;display:flex;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  transition:transform .25s,border-color .25s,box-shadow .25s;animation:cardIn .4s both;animation-delay:calc(var(--i)*45ms);cursor:pointer}
-@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.card:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.5);box-shadow:0 10px 30px rgba(2,8,20,.5)}
-.card.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
-.thumb{position:relative;width:56px;height:80px;flex:none;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#16233c,#0c1424)}
-.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--dim)}
+.card{position:relative;display:flex;gap:14px;padding:10px;border-radius:var(--r);animation:cardIn .4s both;animation-delay:calc(var(--i)*40ms);cursor:pointer;transition:background .2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card:hover{background:var(--bg2)}
+.card.sel{background:var(--bg2)}
+.thumb{position:relative;width:92px;height:130px;flex:none;border-radius:12px;overflow:hidden;background:#1a1a1e}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--dim)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:12px;font-weight:600;padding:4px 6px;border-radius:8px;background:var(--grn);color:#10241a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.plan{background:#26262c;color:#c9c9d0}
 .cbody{flex:1;min-width:0;display:flex;flex-direction:column}
-.crow{display:flex;align-items:center;gap:10px}
-.crow.bottom{margin-top:10px;flex-wrap:wrap}
-.title{font-size:15.5px;font-weight:700;line-height:1.35;color:var(--txt);text-decoration:none;word-break:break-word;flex:1;min-width:0}
-a.title:hover{color:var(--acc3)}
-.cactions{margin-left:auto;display:flex;gap:2px;flex:none}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:8px;
-  padding:5px 10px;font-size:12.5px;color:#c3d0e8;white-space:nowrap}
-.chip svg{width:14px;height:14px;color:var(--acc3);flex:none}
-.fld{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:3px 9px;transition:.15s}
+.crow{display:flex;align-items:flex-start;gap:8px}
+.title{font-size:19px;font-weight:700;line-height:1.3;color:var(--txt);text-decoration:none;word-break:break-word;flex:1;min-width:0}
+a.title:hover{color:var(--acc)}
+.meta-line{color:var(--mut);font-size:14px;margin-top:5px}
+.sub-line{color:var(--dim);font-size:13px;margin-top:3px}
+.desc{color:var(--mut);font-size:14px;line-height:1.45;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta.edit{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12.5px;color:#c9c9d0;white-space:nowrap}
+.chip svg{width:14px;height:14px;color:var(--acc);flex:none}
+.fld{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:3px 9px}
 .fld:focus-within{border-color:var(--acc)}
 .fld svg{width:14px;height:14px;color:var(--dim);flex:none}
 .fld i{font-style:normal;color:var(--dim)}
 .fld .inp{border:none;background:transparent;padding:5px 2px;box-shadow:none}
-.fld .inp:focus{box-shadow:none}
-.inp{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;color:var(--txt);font-size:14px;width:100%;transition:.15s}
-.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(59,130,246,.22)}
-.inp.invalid{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(248,113,113,.2)!important}
+.inp{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;color:var(--txt);font-size:14px;width:100%}
+.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,135,216,.22)}
+.inp.invalid{border-color:var(--err)!important}
 .inp::placeholder{color:var(--dim)}
-.title-inp{flex:1;min-width:120px;font-weight:600;font-size:15px}
-.num{width:62px;text-align:center}
-.time-inp{width:76px;text-align:center}
+.title-inp{flex:1;min-width:120px;font-weight:600;font-size:16px}
+.num{width:60px;text-align:center}
+.time-inp{width:118px}
 .speed-inp{width:80px;text-align:center}
-select.inp{appearance:auto}
-.epbtn svg{width:14px;height:14px}
-.prog{position:relative;flex:1;min-width:70px;height:6px;border-radius:6px;background:#16233d;overflow:hidden}
-.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .3s}
-.prog .pw{background:#2b4a7a}
-.prog .pm{background:linear-gradient(90deg,var(--acc),var(--acc3))}
-.links{display:flex;align-items:center;gap:7px;margin-left:auto}
-.lk{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:50%;
-  color:#fff;font-weight:800;font-size:14px;text-decoration:none;transition:.15s}
-.lk:hover{transform:translateY(-2px);filter:brightness(1.15)}
-.lk svg{width:16px;height:16px}
-.lk.anixart{background:linear-gradient(135deg,#2563eb,#60a5fa)}
-.lk.aninet{background:linear-gradient(135deg,#0891b2,#22d3ee)}
-.lk.telegram{background:#2AABEE}
-.lk.off{background:var(--card2);color:var(--dim);border:1px dashed var(--line2);cursor:default}
-.lk.off:hover{transform:none;filter:none}
-button.lk.off{cursor:pointer}
-button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
-.lk.wide{width:auto;flex:1;height:40px;border-radius:11px;padding:0 12px}
-.lk.wide b{font-size:13px;font-weight:600}
-.loadov{position:absolute;inset:0;border-radius:inherit;background:rgba(7,13,26,.6);display:flex;align-items:center;justify-content:center;z-index:2}
-.spin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(59,130,246,.25);border-top-color:var(--acc);animation:rot .8s linear infinite}
+textarea.inp{resize:vertical;min-height:80px;line-height:1.45}
+.loadov{position:absolute;inset:0;border-radius:inherit;background:rgba(11,11,13,.6);display:flex;align-items:center;justify-content:center;z-index:2}
+.spin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(139,135,216,.25);border-top-color:var(--acc);animation:rot .8s linear infinite}
 .spin.big{width:30px;height:30px;position:absolute;top:50%;left:50%;margin:-15px 0 0 -15px}
 @keyframes rot{to{transform:rotate(360deg)}}
-.sidebar{display:none;width:340px;flex:none;position:sticky;top:calc(var(--topbar) + var(--tabs) + 14px);
-  max-height:calc(100vh - var(--topbar) - var(--tabs) - 28px);overflow:auto;background:#0c1424;border:1px solid var(--line);
-  border-radius:16px;padding:16px;flex-direction:column;gap:12px}
+.sidebar{display:none;width:340px;flex:none;position:sticky;top:calc(var(--topbar) + var(--tabs) + 14px);max-height:calc(100vh - var(--topbar) - var(--tabs) - 28px);overflow:auto;background:#121214;border:1px solid var(--line);border-radius:16px;padding:16px;flex-direction:column;gap:12px}
 .sidebar.open{display:flex;animation:sbIn .3s ease}
 @keyframes sbIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 .sb-head{display:flex;align-items:center;justify-content:space-between}
 .sb-head h3{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-.sb-cover{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#16233c,#0c1424)}
+.sb-cover{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#1a1a1e}
 .sb-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sb-cover .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--dim)}
 .sb-row{display:flex;gap:8px;align-items:center}
 .sb-title{font-size:18px;font-weight:800;line-height:1.3;word-break:break-word}
 .sb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sb-desc{color:var(--mut);font-size:13.5px;line-height:1.5;max-height:180px;overflow:auto;white-space:pre-wrap}
 .sb-speed{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
 .sb-speed .inp:disabled{opacity:.6}
 .sb-links{display:flex;gap:8px}
-.backdrop{position:fixed;inset:0;background:rgba(4,8,16,.6);z-index:55;display:none}
-.overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:rgba(4,8,16,.72);backdrop-filter:blur(4px);animation:fadeIn .2s}
+.lk{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.lk svg{width:16px;height:16px}
+.lk.anixart{background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.lk.aninet{background:linear-gradient(135deg,#0891b2,#22d3ee)}
+.lk.telegram{background:#2AABEE}
+.lk.off{background:var(--card2);color:var(--dim);border:1px dashed var(--line2)}
+.lk.wide{width:auto;flex:1;height:40px;border-radius:11px;padding:0 12px}
+.lk.wide b{font-size:13px;font-weight:600}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;display:none}
+.overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);animation:fadeIn .2s}
 @keyframes fadeIn{from{opacity:0}}
-.modal{background:#0d1526;border:1px solid var(--line2);border-radius:16px;padding:22px;width:min(460px,100%);max-height:88vh;overflow:auto;animation:pop .22s ease}
+.modal{background:#141416;border:1px solid var(--line2);border-radius:16px;padding:20px;width:min(440px,100%);max-height:88vh;overflow:auto;animation:pop .22s ease}
 .modal.wide{width:min(560px,100%)}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}}
-.m-title{font-size:17px;font-weight:700;margin-bottom:12px}
-.m-text{font-size:14px;color:var(--mut);margin-bottom:14px;line-height:1.5;word-break:break-word}
+.m-title{font-size:17px;font-weight:700;margin-bottom:12px;word-break:break-word}
+.m-text{font-size:14px;color:var(--mut);margin-bottom:14px;line-height:1.5}
 .m-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .m-actions.wrap{justify-content:flex-start}
+.menu-list{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.menu-it{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--txt);font-size:14px;font-weight:500;text-decoration:none;text-align:left;width:100%}
+.menu-it:hover{background:var(--card2)}
+.menu-it svg{width:18px;height:18px;color:var(--mut);flex:none}
+.menu-it.danger,.menu-it.danger svg{color:#f87171}
+.menu-sep{border-top:1px solid var(--line);margin:6px 0}
 .set-grid{display:flex;flex-direction:column;gap:12px}
 .set-f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
 .tokrow{display:flex;gap:8px}
@@ -193,13 +176,12 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
 .ep-top label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}
 .ep-top .inp{width:90px}
 .epgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;max-height:320px;overflow:auto;padding:2px}
-.ep{height:40px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:#c3d0e8;font-size:13px;font-weight:600;transition:.15s}
+.ep{height:40px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:#c9c9d0;font-size:13px;font-weight:600}
 .ep:hover{border-color:var(--acc)}
-.ep.aired:not(.on){border-color:#2b4a7a}
-.ep.on{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.4)}
+.ep.aired:not(.on){border-color:#3a3a44}
+.ep.on{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff}
 .toasts{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(360px,90vw)}
-.toast{background:#0e1626;border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:11px;padding:11px 14px;font-size:13px;
-  line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tIn .3s ease;transition:opacity .35s,transform .35s}
+.toast{background:#141416;border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:11px;padding:11px 14px;font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tIn .3s ease;transition:opacity .35s,transform .35s}
 .toast.success{border-left-color:var(--ok)}
 .toast.error{border-left-color:var(--err)}
 .toast.warn{border-left-color:var(--warn)}
@@ -208,25 +190,16 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
 .foot{text-align:center;color:var(--dim);font-size:12px;padding:26px 16px;line-height:1.6}
 .foot a{color:var(--mut)}
 @media (max-width:900px){
-  .layout{display:block;padding:14px}
-  .sidebar{display:flex!important;position:fixed;right:0;top:0;bottom:0;z-index:60;width:min(360px,92vw);max-height:none;
-    border-radius:16px 0 0 16px;transform:translateX(105%);transition:transform .3s ease;animation:none!important;box-shadow:-16px 0 44px rgba(0,0,0,.5)}
+  .layout{display:block;padding:12px}
+  .sidebar{display:flex!important;position:fixed;right:0;top:0;bottom:0;z-index:60;width:min(360px,92vw);max-height:none;border-radius:16px 0 0 16px;transform:translateX(105%);transition:transform .3s ease;animation:none!important;box-shadow:-16px 0 44px rgba(0,0,0,.6)}
   .sidebar.open{transform:none}
   #backdrop:not(.hidden){display:block}
   body.drawer{overflow:hidden}
-  .thumb{width:50px;height:72px}
+  .thumb{width:78px;height:110px}
   .brand small{display:none}
   .addbar .inp{flex:1 1 100%}
   .set-3{grid-template-columns:1fr}
-}
-@media (max-width:520px){
-  .topbar{padding:0 12px;gap:8px}
-  .editor-btn span{display:none}
-  .status-chip{padding:6px 9px}
-  .tabs{padding:8px 12px}
-  .card{padding:12px;gap:10px}
-  .title{font-size:15px}
-  .links{margin-left:0}
+  .title{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -234,30 +207,30 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></div>
     <div><h1>AniSchedule</h1><small>расписание аниме</small></div>
   </div>
   <div class="top-actions">
     <button id="statusChip" class="status-chip" type="button"></button>
     <button id="editToggle" class="btn editor-btn" type="button"><span>Редактор</span></button>
-    <button id="settingsBtn" class="ibtn" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+    <button id="settingsBtn" class="ibtn" type="button" aria-label="Настройки">⚙</button>
   </div>
 </header>
 <div id="tokenBanner" class="banner hidden">
   <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span>
-  <span>Токен GitHub не задан — изменения сохраняются только в этом браузере (localStorage).</span>
+  <span>Токен GitHub не задан — изменения сохраняются только в этом браузере.</span>
   <span class="banner-actions">
     <button id="bannerSettings" class="btn tiny" type="button">Настроить</button>
-    <button id="bannerClose" class="ibtn" type="button" aria-label="Скрыть предупреждение">✕</button>
+    <button id="bannerClose" class="ibtn" type="button" aria-label="Скрыть">✕</button>
   </span>
 </div>
-<nav class="tabs-wrap"><div id="tabs" class="tabs" role="tablist" aria-label="Дни недели"></div></nav>
+<nav class="tabs-wrap"><div id="tabs" class="tabs" role="tablist"></div></nav>
 <main class="layout">
   <section id="dayView" class="day-view">
     <div id="toolbar"></div>
     <div id="list" class="list"></div>
   </section>
-  <aside id="sidebar" class="sidebar" aria-label="Информация об аниме"></aside>
+  <aside id="sidebar" class="sidebar"></aside>
 </main>
 <div id="backdrop" class="backdrop hidden"></div>
 <div id="modalRoot"></div>
@@ -267,52 +240,32 @@ button.lk.off:hover{border-color:var(--acc);color:var(--mut)}
   <option value="1.25x"></option><option value="1.5x"></option><option value="1.75x"></option>
   <option value="2x"></option><option value="2.5x"></option><option value="3x"></option>
 </datalist>
-<footer class="foot">
-  Данные: <code>config.json</code> в репозитории
-  <a href="https://github.com/easter-team/my-anixart-schedule" target="_blank" rel="noopener">easter-team/my-anixart-schedule</a> · GitHub Pages
-</footer>
-<noscript><p style="text-align:center;padding:20px">Для работы приложения нужен JavaScript.</p></noscript>
+<footer class="foot">Данные: <code>config.json</code> · <a href="https://github.com/easter-team/my-anixart-schedule" target="_blank" rel="noopener">easter-team/my-anixart-schedule</a></footer>
+<noscript><p style="text-align:center;padding:20px">Нужен JavaScript.</p></noscript>
 <script>
 'use strict';
-/* ================= helpers ================= */
 const $=(s,el=document)=>el.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{u=String(u==null?'':u).trim();return /^https?:\/\//i.test(u)?u:'';};
 const uid=p=>(p||'a')+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
 const toInt=v=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>=0?n:0;};
-
+function openUrl(v){const a=document.createElement('a');a.href=v;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 function parseSpeed(v){
   if(typeof v==='number'){return (isFinite(v)&&v>=0.1&&v<=16)?Math.round(v*100)/100:null;}
   const m=String(v==null?'':v).trim().replace(',','.').match(/^(\d+(?:\.\d+)?)\s*[xх×]?$/i);
-  if(!m)return null;
-  const n=parseFloat(m[1]);
-  return (n>=0.1&&n<=16)?Math.round(n*100)/100:null;
+  if(!m)return null;const n=parseFloat(m[1]);return (n>=0.1&&n<=16)?Math.round(n*100)/100:null;
 }
 const fmtSpeed=v=>{const n=parseSpeed(v);return (n==null?1:n)+'x';};
-
 function normTime(s){
   const m=String(s==null?'':s).trim().match(/^(\d{1,2})(?::(\d{1,2}))?$/);
-  if(!m)return null;
-  const h=+m[1],mi=m[2]===undefined?0:+m[2];
+  if(!m)return null;const h=+m[1],mi=m[2]===undefined?0:+m[2];
   if(h>23||mi>59)return null;
   return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
 }
 const timeMin=t=>{const m=/^(\d{2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):Infinity;};
-
-function utf8ToB64(str){
-  const b=new TextEncoder().encode(str);let s='';
-  for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));
-  return btoa(s);
-}
-function b64ToUtf8(b64){
-  const bin=atob(String(b64).replace(/\s/g,''));
-  return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));
-}
-
-function blankAnime(){
-  return {id:uid('a'),title:'',voice:'',time:'',playbackSpeed:1,episodesWatched:0,episodesTotal:0,
-    markedEpisodes:[],links:{anixart:'',aninet:'',telegram:''},cover:''};
-}
+function utf8ToB64(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
+function b64ToUtf8(b64){const bin=atob(String(b64).replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
+function blankAnime(){return {id:uid('a'),title:'',voice:'',time:'',playbackSpeed:1,episodesWatched:0,episodesTotal:0,markedEpisodes:[],links:{anixart:'',aninet:'',telegram:''},cover:'',description:'',rating:0};}
 function normAnime(a){
   a=(a&&typeof a==='object')?a:{};
   const L=(a.links&&typeof a.links==='object')?a.links:{};
@@ -320,9 +273,9 @@ function normAnime(a){
   let marked=Array.isArray(a.markedEpisodes)?[...new Set(a.markedEpisodes.map(toInt).filter(n=>n>0))]:[];
   if(total>0)marked=marked.filter(n=>n<=total);
   marked.sort((x,y)=>x-y);
-  let watched=toInt(a.episodesWatched);
-  if(total>0&&watched>total)watched=total;
+  let watched=toInt(a.episodesWatched);if(total>0&&watched>total)watched=total;
   const sp=parseSpeed(a.playbackSpeed);
+  const rt=parseFloat(a.rating);
   return {
     id:(typeof a.id==='string'&&a.id)?a.id:uid('a'),
     title:String(a.title==null?'':a.title).trim(),
@@ -331,28 +284,24 @@ function normAnime(a){
     playbackSpeed:sp==null?1:sp,
     episodesWatched:watched,episodesTotal:total,markedEpisodes:marked,
     links:{anixart:safeUrl(L.anixart),aninet:safeUrl(L.aninet),telegram:safeUrl(L.telegram)},
-    cover:safeUrl(a.cover)
+    cover:safeUrl(a.cover),
+    description:String(a.description==null?'':a.description).trim(),
+    rating:(isFinite(rt)&&rt>0&&rt<=10)?Math.round(rt*10)/10:0
   };
 }
 function sortDay(day){day.anime.sort((a,b)=>(timeMin(a.time)-timeMin(b.time))||a.title.localeCompare(b.title,'ru'));}
-function defaultConfig(){
-  return {days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>({id:'day-'+i,name:n,anime:[]}))};
-}
+function defaultConfig(){return {days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>({id:'day-'+i,name:n,anime:[]}))};}
 function normConfig(c){
   if(!c||!Array.isArray(c.days)||!c.days.length)return defaultConfig();
   const seen=new Set();
   const days=c.days.map((d,i)=>{
     d=(d&&typeof d==='object')?d:{};
-    let id=(typeof d.id==='string'&&d.id&&!seen.has(d.id))?d.id:uid('d');
-    seen.add(id);
-    const day={id,name:String(d.name==null?'':d.name).trim()||('День '+(i+1)),
-      anime:Array.isArray(d.anime)?d.anime.map(normAnime):[]};
+    let id=(typeof d.id==='string'&&d.id&&!seen.has(d.id))?d.id:uid('d');seen.add(id);
+    const day={id,name:String(d.name==null?'':d.name).trim()||('День '+(i+1)),anime:Array.isArray(d.anime)?d.anime.map(normAnime):[]};
     sortDay(day);return day;
   });
   return {days};
 }
-
-/* ================= icons ================= */
 const svg=(inner,fill)=>'<svg viewBox="0 0 24 24" '+(fill?'fill="currentColor" stroke="none"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')+' aria-hidden="true">'+inner+'</svg>';
 const I={
   pencil:svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
@@ -371,10 +320,10 @@ const I={
   gauge:svg('<path d="m12 14 3.5-3.5"/><path d="M20.3 17a9 9 0 1 0-16.6 0"/>'),
   layers:svg('<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'),
   moon:svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>'),
-  plus:svg('<path d="M12 5v14M5 12h14"/>')
+  plus:svg('<path d="M12 5v14M5 12h14"/>'),
+  dots:svg('<circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/>',true),
+  link:svg('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>')
 };
-
-/* ================= state ================= */
 const LS={token:'anixsched:token',settings:'anixsched:settings',local:'anixsched:local',banner:'anixsched:banner'};
 const DEF_SET={owner:'easter-team',repo:'my-anixart-schedule',branch:'main',path:'config.json',proxy:''};
 let settings=Object.assign({},DEF_SET);
@@ -384,172 +333,89 @@ let config=defaultConfig();
 let activeDayId=null,editMode=false,selectedId=null;
 let remoteSha=null,dirty=false,saveTimer=null,saving=false,pending=false,saveState='local',lastLocalToast=0;
 const fetching=new Set();
-
 const getDay=()=>config.days.find(d=>d.id===activeDayId)||config.days[0];
 const getAnime=id=>getDay().anime.find(a=>a.id===id);
-
-/* ================= storage / autosave ================= */
-function persistLocal(){
-  try{localStorage.setItem(LS.local,JSON.stringify({config,dirty,ts:Date.now()}));}catch(e){}
-}
-function readLocal(){
-  try{const o=JSON.parse(localStorage.getItem(LS.local));if(o&&o.config)return o;}catch(e){}
-  return null;
-}
-function touch(){
-  dirty=true;persistLocal();
-  if(saveState!=='saving')saveState=token?'dirty':'local';
-  renderStatus();
-  clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,1400);
-}
+function persistLocal(){try{localStorage.setItem(LS.local,JSON.stringify({config,dirty,ts:Date.now()}));}catch(e){}}
+function readLocal(){try{const o=JSON.parse(localStorage.getItem(LS.local));if(o&&o.config)return o;}catch(e){}return null;}
+function touch(){dirty=true;persistLocal();if(saveState!=='saving')saveState=token?'dirty':'local';renderStatus();clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,1400);}
 async function saveNow(){
   if(saving){pending=true;return;}
   saving=true;saveState='saving';renderStatus();
   try{
-    if(token){
-      await ghPut();
-      dirty=false;persistLocal();saveState='sync';
-      toast('Сохранено на GitHub','success');
-    }else{
-      persistLocal();saveState='local';
-      const now=Date.now();
-      if(now-lastLocalToast>60000){lastLocalToast=now;toast('Сохранено локально (токен GitHub не задан)','warn');}
-    }
-  }catch(e){
-    saveState='error';dirty=true;persistLocal();
-    toast('Ошибка сохранения: '+((e&&e.message)||e),'error');
-  }finally{
-    saving=false;renderStatus();
-    if(pending){pending=false;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,400);}
-  }
+    if(token){await ghPut();dirty=false;persistLocal();saveState='sync';toast('Сохранено на GitHub','success');}
+    else{persistLocal();saveState='local';const now=Date.now();if(now-lastLocalToast>60000){lastLocalToast=now;toast('Сохранено локально (токен не задан)','warn');}}
+  }catch(e){saveState='error';dirty=true;persistLocal();toast('Ошибка сохранения: '+((e&&e.message)||e),'error');}
+  finally{saving=false;renderStatus();if(pending){pending=false;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,400);}}
 }
-
-/* ================= GitHub Contents API ================= */
 const ghBase=()=>'https://api.github.com/repos/'+settings.owner+'/'+settings.repo+'/contents/'+settings.path.split('/').map(encodeURIComponent).join('/');
 const ghHeaders=()=>({'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
 async function ghGet(){
   const res=await fetch(ghBase()+'?ref='+encodeURIComponent(settings.branch)+'&t='+Date.now(),{headers:ghHeaders(),cache:'no-store'});
   if(res.status===404)return {sha:null,cfg:null};
   if(!res.ok)throw new Error('GitHub GET '+res.status);
-  const data=await res.json();
-  remoteSha=data.sha||null;
-  let cfg=null;
-  try{cfg=JSON.parse(b64ToUtf8(data.content||''));}catch(e){cfg=null;}
+  const data=await res.json();remoteSha=data.sha||null;
+  let cfg=null;try{cfg=JSON.parse(b64ToUtf8(data.content||''));}catch(e){cfg=null;}
   return {sha:remoteSha,cfg};
 }
 async function ghPut(){
-  const body={message:'chore(schedule): update via web editor '+new Date().toISOString(),
-    content:utf8ToB64(JSON.stringify(config,null,2)),branch:settings.branch};
+  const body={message:'chore(schedule): update '+new Date().toISOString(),content:utf8ToB64(JSON.stringify(config,null,2)),branch:settings.branch};
   if(remoteSha)body.sha=remoteSha;
   const opts=()=>({method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghHeaders()),body:JSON.stringify(body)});
   let res=await fetch(ghBase(),opts());
-  if(res.status===409||res.status===422){
-    try{const r=await ghGet();if(r.sha)body.sha=r.sha;else delete body.sha;}catch(e){}
-    res=await fetch(ghBase(),opts());
-  }
-  if(!res.ok){
-    let msg='GitHub PUT '+res.status;
-    try{const j=await res.json();if(j.message)msg+=' — '+j.message;}catch(e){}
-    throw new Error(msg);
-  }
-  const data=await res.json();
-  remoteSha=(data.content&&data.content.sha)||remoteSha;
+  if(res.status===409||res.status===422){try{const r=await ghGet();if(r.sha)body.sha=r.sha;else delete body.sha;}catch(e){}res=await fetch(ghBase(),opts());}
+  if(!res.ok){let msg='GitHub PUT '+res.status;try{const j=await res.json();if(j.message)msg+=' — '+j.message;}catch(e){}throw new Error(msg);}
+  const data=await res.json();remoteSha=(data.content&&data.content.sha)||remoteSha;
 }
-
-/* ================= load on start ================= */
 let loadNote='';
 async function loadConfig(){
-  const local=readLocal();
-  let cfg=null;
-  if(token){
-    try{const r=await ghGet();if(r.cfg)cfg=normConfig(r.cfg);}
-    catch(e){loadNote='GitHub недоступен ('+e.message+'), использую локальную копию';}
-  }
-  if(!cfg){
-    try{
-      const res=await fetch(settings.path+'?t='+Date.now(),{cache:'no-store'});
-      if(res.ok)cfg=normConfig(await res.json());
-    }catch(e){}
-  }
-  if(local&&local.dirty){
-    cfg=normConfig(local.config);dirty=true;
-    loadNote='Восстановлены локальные несохранённые изменения';
-  }
+  const local=readLocal();let cfg=null;
+  if(token){try{const r=await ghGet();if(r.cfg)cfg=normConfig(r.cfg);}catch(e){loadNote='GitHub недоступен, использую локальную копию';}}
+  if(!cfg){try{const res=await fetch(settings.path+'?t='+Date.now(),{cache:'no-store'});if(res.ok)cfg=normConfig(await res.json());}catch(e){}}
+  if(local&&local.dirty){cfg=normConfig(local.config);dirty=true;loadNote='Восстановлены локальные изменения';}
   if(!cfg)cfg=local?normConfig(local.config):defaultConfig();
   config=cfg;
   const idx=Math.min((new Date().getDay()+6)%7,config.days.length-1);
   activeDayId=config.days[idx].id;
 }
-
-/* ================= metadata: Anixart API / og-теги / прокси ================= */
-function fetchTimeout(url,ms){
-  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
-  return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t));
-}
-async function fetchText(url,ms){
-  const r=await fetchTimeout(url,ms||10000);
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  return await r.text();
-}
-function extractJson(t){
-  if(!t)return null;
-  try{return JSON.parse(t);}catch(e){}
-  const a=t.indexOf('{'),b=t.lastIndexOf('}');
-  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1));}catch(e){}}
-  return null;
-}
-function cleanTitle(s){
-  return String(s||'')
-    .replace(/\s*[|｜]\s*(anixart|aninet|аниксарт|анинет).*$/i,'')
-    .replace(/\s*[-–—]\s*(anixart|aninet|аниксарт|анинет).*$/i,'')
-    .replace(/\s*смотреть\s+онлайн.*$/i,'')
-    .replace(/^аниме\s+/i,'').trim();
-}
+function fetchTimeout(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,cache:'no-store'}).finally(()=>clearTimeout(t));}
+async function fetchText(url,ms){const r=await fetchTimeout(url,ms||10000);if(!r.ok)throw new Error('HTTP '+r.status);return await r.text();}
+function extractJson(t){if(!t)return null;try{return JSON.parse(t);}catch(e){}const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1));}catch(e){}}return null;}
+function cleanTitle(s){return String(s||'').replace(/\s*[|｜]\s*(anixart|aninet|аниксарт|анинет).*$/i,'').replace(/\s*[-–—]\s*(anixart|aninet|аниксарт|анинет).*$/i,'').replace(/\s*смотреть\s+онлайн.*$/i,'').replace(/^аниме\s+/i,'').trim();}
 function episodesFromText(t){
   const hay=String(t||'').replace(/\s+/g,' ').slice(0,200000);
   const pats=[
-    /(\d{1,4})\s*(?:\/|из|of)\s*(\d{1,4})\s*(?:сери\w*|эпизод\w*|episodes?)/i,
-    /(?:сери\w*|эпизод\w*|episodes?)\s*[:\-–]?\s*(\d{1,4})\s*(?:\/|из|of)\s*(\d{1,4})/i,
+    /(\d{1,4})\s*(?:\/|из|of)\s*(\d{1,4})\s*(?:сери\w*|эпизод\w*|эп\b|episodes?)/i,
+    /(?:сери\w*|эпизод\w*|эп\b|episodes?)\s*[:\-–]?\s*(\d{1,4})\s*(?:\/|из|of)\s*(\d{1,4})/i,
     /"episodes?_released"\s*:\s*(\d{1,4}).{0,120}?"episodes?_total"\s*:\s*(\d{1,4})/i,
-    /(?:сери\w*|эпизод\w*|episodes?)\s*[:\-–]?\s*(\d{1,4})(?!\s*(?:\/|из|of|\d))/i
+    /(?:сери\w*|эпизод\w*|эп\b|episodes?)\s*[:\-–]?\s*(\d{1,4})(?!\s*(?:\/|из|of|\d))/i,
+    /(\d{1,4})\s*(?:сери\w*|эпизод\w*|эп\b|episodes?)/i
   ];
-  for(let i=0;i<pats.length;i++){
-    const m=hay.match(pats[i]);
-    if(m)return {watched:+m[1],total:i<3?+m[2]:0};
-  }
+  for(let i=0;i<pats.length;i++){const m=hay.match(pats[i]);if(m)return {watched:+m[1],total:i<3?+m[2]:0};}
   return {watched:0,total:0};
 }
 function proxyChain(){
   const list=[];
-  if(settings.proxy&&settings.proxy.indexOf('{url}')>=0)
-    list.push({name:'custom',wrap:u=>settings.proxy.split('{url}').join(encodeURIComponent(u))});
+  if(settings.proxy&&settings.proxy.indexOf('{url}')>=0)list.push({name:'custom',wrap:u=>settings.proxy.split('{url}').join(encodeURIComponent(u))});
   list.push({name:'allorigins',wrap:u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)});
   list.push({name:'codetabs',wrap:u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)});
   list.push({name:'jina',wrap:u=>'https://r.jina.ai/'+u,jina:true});
   return list;
 }
-function anixartId(url){
-  const s=String(url);
-  const m=s.match(/(?:release|releases)\/(\d+)/i)||s.match(/[?&#]id=(\d+)/);
-  return m?m[1]:null;
-}
+function anixartId(url){const s=String(url);const m=s.match(/(?:release|releases)\/(\d+)/i)||s.match(/[?&#]id=(\d+)/);return m?m[1]:null;}
 function mapAnixart(j){
   const r=j&&j.release;
   if(!r||!(r.title_ru||r.title_original))throw new Error('пустой ответ API');
-  return {title:String(r.title_ru||r.title_original).trim(),cover:safeUrl(r.image),
-    watched:toInt(r.episodes_released),total:toInt(r.episodes_total)};
+  const g=parseFloat(r.grade);
+  return {title:String(r.title_ru||r.title_original).trim(),cover:safeUrl(r.image),watched:toInt(r.episodes_released),total:toInt(r.episodes_total),
+    description:String(r.description||'').trim(),rating:(isFinite(g)&&g>0)?Math.round(g*10)/10:0};
 }
 async function metaAnixart(id){
-  const mk=api=>{
-    const arr=[()=>fetchText(api).then(t=>mapAnixart(extractJson(t)))];
-    proxyChain().forEach(p=>arr.push(()=>fetchText(p.wrap(api),12000).then(t=>mapAnixart(extractJson(t)))));
-    return arr;
-  };
+  const mk=api=>{const arr=[()=>fetchText(api).then(t=>mapAnixart(extractJson(t)))];proxyChain().forEach(p=>arr.push(()=>fetchText(p.wrap(api),12000).then(t=>mapAnixart(extractJson(t)))));return arr;};
   try{return await Promise.any(mk('https://api.anixart.tv/release/'+id));}
   catch(e){return await Promise.any(mk('https://api.anixart.app/release/'+id));}
 }
 function parseMeta(html,url){
-  const out={title:'',cover:'',watched:0,total:0};
+  const out={title:'',cover:'',watched:0,total:0,description:'',rating:0};
   let doc=null;try{doc=new DOMParser().parseFromString(html,'text/html');}catch(e){}
   const meta=sel=>{try{const el=doc&&doc.querySelector(sel);return el?(el.getAttribute('content')||'').trim():'';}catch(e){return '';}};
   let title=meta('meta[property="og:title"]')||meta('meta[name="twitter:title"]')||'';
@@ -558,15 +424,15 @@ function parseMeta(html,url){
   let cover=meta('meta[property="og:image"]')||meta('meta[name="twitter:image"]')||'';
   if(cover){try{out.cover=new URL(cover,url).href;}catch(e){out.cover=safeUrl(cover);}}
   const desc=meta('meta[property="og:description"]')||meta('meta[name="description"]')||'';
+  out.description=desc;
   let body='';try{body=(doc&&doc.body&&doc.body.textContent)||'';}catch(e){}
   const ep=episodesFromText(desc+' \n '+body+' \n '+html.slice(0,150000));
   out.watched=ep.watched;out.total=ep.total;
   return out;
 }
 function parseJina(t){
-  const out={title:'',cover:'',watched:0,total:0};
-  const tm=t.match(/^Title:\s*(.+)$/m);
-  out.title=cleanTitle(tm?tm[1]:'');
+  const out={title:'',cover:'',watched:0,total:0,description:'',rating:0};
+  const tm=t.match(/^Title:\s*(.+)$/m);out.title=cleanTitle(tm?tm[1]:'');
   const im=t.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/i);
   if(im&&/\.(jpe?g|png|webp)/i.test(im[1]))out.cover=im[1];
   const ep=episodesFromText(t);out.watched=ep.watched;out.total=ep.total;
@@ -575,670 +441,291 @@ function parseJina(t){
 }
 async function metaMicrolink(url){
   const j=extractJson(await fetchText('https://api.microlink.io/?url='+encodeURIComponent(url),12000));
-  const d=j&&j.data;
-  if(!d||(!d.title&&!(d.image&&d.image.url)))throw new Error('нет метаданных');
+  const d=j&&j.data;if(!d||(!d.title&&!(d.image&&d.image.url)))throw new Error('нет метаданных');
   const ep=episodesFromText(d.description||'');
-  return {title:cleanTitle(d.title||''),cover:safeUrl(d.image&&d.image.url),watched:ep.watched,total:ep.total};
+  return {title:cleanTitle(d.title||''),cover:safeUrl(d.image&&d.image.url),watched:ep.watched,total:ep.total,description:String(d.description||'').trim(),rating:0};
 }
 async function metaHtml(url){
-  const tryHtml=async u=>{
-    const t=await fetchText(u,12000);
-    if(!/<html|<meta|<!doctype/i.test(t))throw new Error('не HTML');
-    const m=parseMeta(t,u);
-    if(!m.title&&!m.cover)throw new Error('нет метатегов');
-    return m;
-  };
+  const tryHtml=async u=>{const t=await fetchText(u,12000);if(!/<html|<meta|<!doctype/i.test(t))throw new Error('не HTML');const m=parseMeta(t,u);if(!m.title&&!m.cover)throw new Error('нет метатегов');return m;};
   const arr=[()=>tryHtml(url)];
-  proxyChain().forEach(p=>{
-    if(p.jina)arr.push(()=>fetchText(p.wrap(url),15000).then(parseJina));
-    else arr.push(()=>tryHtml(p.wrap(url)));
-  });
+  proxyChain().forEach(p=>{if(p.jina)arr.push(()=>fetchText(p.wrap(url),15000).then(parseJina));else arr.push(()=>tryHtml(p.wrap(url)));});
   arr.push(()=>metaMicrolink(url));
   return await Promise.any(arr);
 }
 async function refetch(a,urlOverride){
   const url=urlOverride||a.links.anixart||a.links.aninet;
-  if(!url){toast('Нет ссылки Anixart/Aninet для загрузки','warn');return;}
+  if(!url){toast('Нет ссылки Anixart/Aninet','warn');return;}
   if(fetching.has(a.id))return;
   fetching.add(a.id);renderList();renderSidebar();
   try{
-    let meta=null;
-    let host='';try{host=new URL(url).hostname.toLowerCase();}catch(e){}
+    let meta=null;let host='';try{host=new URL(url).hostname.toLowerCase();}catch(e){}
     const id=anixartId(url);
-    if(id&&host.indexOf('anixart')>=0){
-      try{meta=await metaAnixart(id);}catch(e){meta=await metaHtml(url);}
-    }else{
-      meta=await metaHtml(url);
-    }
+    if(id&&host.indexOf('anixart')>=0){try{meta=await metaAnixart(id);}catch(e){meta=await metaHtml(url);}}
+    else meta=await metaHtml(url);
     const got=[];
     if(meta.title&&(!a.title||a.title==='Загрузка…'||a.title==='Новое аниме'||a.title==='Без названия')){a.title=meta.title;got.push('название');}
     if(meta.cover&&!a.cover){a.cover=meta.cover;got.push('обложка');}
-    if(meta.watched&&!a.episodesWatched){a.episodesWatched=meta.watched;got.push('вышедшие серии');}
+    if(meta.watched&&!a.episodesWatched){a.episodesWatched=meta.watched;got.push('серии');}
     if(meta.total&&!a.episodesTotal){a.episodesTotal=meta.total;got.push('всего серий');}
+    if(meta.description&&!a.description){a.description=meta.description;got.push('описание');}
+    if(meta.rating&&!a.rating){a.rating=meta.rating;got.push('рейтинг');}
     if(a.episodesTotal>0&&a.episodesWatched>a.episodesTotal)a.episodesWatched=a.episodesTotal;
     if(!a.title||a.title==='Загрузка…')a.title='Новое аниме';
     touch();
     if(got.length)toast('Загружено: '+got.join(', '),'success');
-    else toast('Данные не найдены — заполните поля вручную','warn');
+    else toast('Данные не найдены — заполните вручную','warn');
   }catch(e){
     if(a.title==='Загрузка…')a.title='Новое аниме';
     touch();
-    toast('Не удалось загрузить. Проверьте ссылку или укажите свой CORS-прокси в настройках','error');
-  }finally{
-    fetching.delete(a.id);renderList();renderSidebar();
-  }
+    toast('Не удалось загрузить. Укажите свой CORS-прокси в настройках','error');
+  }finally{fetching.delete(a.id);renderList();renderSidebar();}
 }
-
-/* ================= render ================= */
-function renderEditBtn(){
-  const b=$('#editToggle');
-  b.classList.toggle('on',editMode);
-  b.innerHTML=editMode?I.unlock+'<span>Готово</span>':I.pencil+'<span>Редактор</span>';
-  b.title=editMode?'Выключить режим редактирования':'Включить режим редактирования';
+function statusOf(a){
+  const t=a.episodesTotal,m=a.markedEpisodes.length;
+  if(t>0&&m>=t)return {txt:'просмотрено',cls:'done'};
+  if(m>0)return {txt:'смотрю',cls:'watch'};
+  if(a.episodesWatched>0)return {txt:'вышло '+a.episodesWatched+' эп',cls:'watch'};
+  return {txt:'в планах',cls:'plan'};
 }
+function renderEditBtn(){const b=$('#editToggle');b.classList.toggle('on',editMode);b.innerHTML=editMode?I.unlock+'<span>Готово</span>':I.pencil+'<span>Редактор</span>';}
 function renderStatus(){
-  const c=$('#statusChip');
-  let cls,txt;
+  const c=$('#statusChip');let cls,txt;
   if(saveState==='saving'){cls='saving';txt='Сохранение…';}
-  else if(saveState==='error'){cls='err';txt='Ошибка сохранения';}
+  else if(saveState==='error'){cls='err';txt='Ошибка';}
   else if(!token){cls='loc';txt='Локально';}
   else if(dirty){cls='dirty';txt='Изменено';}
   else{cls='ok';txt='GitHub ✓';}
-  c.className='status-chip '+cls;
-  c.innerHTML='<i class="dot"></i>'+txt;
-  c.title='Статус сохранения. Нажмите, чтобы открыть настройки';
+  c.className='status-chip '+cls;c.innerHTML='<i class="dot"></i>'+txt;
 }
-function renderBanner(){
-  const hide=!!token||sessionStorage.getItem(LS.banner)==='1';
-  $('#tokenBanner').classList.toggle('hidden',hide);
-}
+function renderBanner(){$('#tokenBanner').classList.toggle('hidden',!!token||sessionStorage.getItem(LS.banner)==='1');}
 function renderTabs(){
   $('#tabs').innerHTML=config.days.map(d=>{
-    const act=d.id===activeDayId;
-    const custom=!/^day-\d+$/.test(d.id);
-    return '<button class="tab'+(act?' active':'')+'" role="tab" aria-selected="'+act+'" data-day="'+esc(d.id)+'">'
-      +'<span>'+esc(d.name)+'</span>'
-      +(editMode&&custom?'<span class="tab-x" data-del-day="'+esc(d.id)+'" title="Удалить вкладку">'+I.x+'</span>':'')
-      +'</button>';
-  }).join('')+'<button class="tab tab-plus" id="addTab" title="Добавить вкладку" aria-label="Добавить вкладку">'+I.plus+'</button>';
+    const act=d.id===activeDayId;const custom=!/^day-\d+$/.test(d.id);
+    return '<button class="tab'+(act?' active':'')+'" role="tab" data-day="'+esc(d.id)+'"><span>'+esc(d.name)+'</span>'
+      +(editMode&&custom?'<span class="tab-x" data-del-day="'+esc(d.id)+'">'+I.x+'</span>':'')+'</button>';
+  }).join('')+'<button class="tab tab-plus" id="addTab" aria-label="Добавить вкладку">'+I.plus+'</button>';
 }
 function renderToolbar(){
-  const el=$('#toolbar');
-  if(!editMode){el.innerHTML='';return;}
-  el.innerHTML=
-    '<div class="addbar">'
-    +'<input id="addUrl" class="inp" type="url" placeholder="Ссылка Anixart / Aninet — обложка, название и серии подтянутся сами" autocomplete="off">'
+  const el=$('#toolbar');if(!editMode){el.innerHTML='';return;}
+  el.innerHTML='<div class="addbar">'
+    +'<input id="addUrl" class="inp" type="text" inputmode="url" placeholder="Ссылка Anixart / Aninet или ID релиза (напр. 20672)" autocomplete="off">'
     +'<button class="btn" data-act="add-url">Добавить</button>'
-    +'<button class="btn ghost" data-act="add-empty" title="Создать пустую карточку">'+I.plus+'Вручную</button>'
-    +'<button class="btn ghost" data-act="rename-day" title="Переименовать вкладку">'+I.pencil+'</button>'
-    +'</div>'
-    +'<p class="hint">Anixart: данные берутся из официального API по ID релиза. Если публичные прокси лежат — укажите свой CORS-прокси в настройках.</p>';
-}
-function linkBtn(a,key){
-  const url=a.links[key];
-  const names={anixart:'Anixart',aninet:'Aninet',telegram:'Telegram'};
-  const inner=key==='telegram'?I.plane:(key==='anixart'?'A':'N');
-  const cls='lk '+key+(url?'':' off');
-  if(editMode)return '<button class="'+cls+'" data-act="edit-link" data-link="'+key+'" title="'+names[key]+': '+(url?'изменить ссылку':'добавить ссылку')+'">'+inner+'</button>';
-  return url
-    ?'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+names[key]+'">'+inner+'</a>'
-    :'<span class="'+cls+'" title="'+names[key]+': ссылки нет">'+inner+'</span>';
+    +'<button class="btn ghost" data-act="add-empty">'+I.plus+'Вручную</button>'
+    +'<button class="btn ghost" data-act="rename-day" title="Переименовать">'+I.pencil+'</button>'
+    +'</div><p class="hint">Anixart: данные из API по ID релиза. Если прокси лежат — укажите свой CORS-прокси в настройках.</p>';
 }
 function cardHTML(a,i){
   const primary=a.links.anixart||a.links.aninet||a.links.telegram||'';
-  const total=a.episodesTotal,watched=a.episodesWatched,marked=a.markedEpisodes.length;
-  const wPct=total>0?Math.min(100,watched/total*100):(watched?100:0);
-  const mPct=total>0?Math.min(100,marked/total*100):(marked&&watched?Math.min(100,marked/watched*100):0);
-  const title=a.title||'Без названия';
+  const total=a.episodesTotal,watched=a.episodesWatched;
+  const title=a.title||'Без названия';const st=statusOf(a);
   const titleHtml=editMode
     ?'<input class="inp title-inp" data-field="title" value="'+esc(a.title)+'" placeholder="Название аниме">'
-    :(primary
-      ?'<a class="title" href="'+esc(primary)+'" target="_blank" rel="noopener">'+esc(title)+'</a>'
-      :'<span class="title">'+esc(title)+'</span>');
+    :(primary?'<a class="title" href="'+esc(primary)+'" target="_blank" rel="noopener">'+esc(title)+'</a>':'<span class="title">'+esc(title)+'</span>');
   const cover=a.cover?'<img src="'+esc(a.cover)+'" alt="" loading="lazy" onerror="this.remove()">':'';
-  const metaHtml=editMode
-    ?'<label class="fld">'+I.mic+'<input class="inp" data-field="voice" value="'+esc(a.voice)+'" placeholder="Озвучка / студия" style="width:150px"></label>'
-    +'<label class="fld">'+I.clock+'<input class="inp time-inp" data-field="time" value="'+esc(a.time)+'" placeholder="HH:MM" inputmode="numeric"></label>'
-    +'<label class="fld">'+I.gauge+'<input class="inp speed-inp" data-field="playbackSpeed" list="speedList" value="'+esc(fmtSpeed(a.playbackSpeed))+'" title="Скорость плеера"></label>'
-    +'<label class="fld eps">'+I.layers+'<input class="inp num" data-field="episodesWatched" type="number" min="0" max="9999" value="'+watched+'" title="Вышло серий"><i>/</i><input class="inp num" data-field="episodesTotal" type="number" min="0" max="9999" value="'+total+'" title="Всего серий"></label>'
-    :'<span class="chip">'+I.mic+esc(a.voice||'—')+'</span>'
-    +'<span class="chip">'+I.clock+esc(a.time||'—:—')+'</span>'
-    +'<span class="chip">'+I.gauge+esc(fmtSpeed(a.playbackSpeed))+'</span>'
-    +'<span class="chip">'+I.layers+watched+' / '+(total||'?')+'</span>';
+  const eps=total>0?(watched+' из '+total+' эп'):(watched>0?watched+' эп':'— эп');
+  const metaLine=eps+(a.rating>0?' • '+a.rating+'★':'');
+  const subParts=[];if(a.time)subParts.push(a.time);subParts.push(fmtSpeed(a.playbackSpeed));if(a.voice)subParts.push(a.voice);
+  const body=editMode
+    ?'<div class="meta edit">'
+      +'<label class="fld">'+I.mic+'<input class="inp" data-field="voice" value="'+esc(a.voice)+'" placeholder="Озвучка" style="width:130px"></label>'
+      +'<label class="fld">'+I.clock+'<input class="inp time-inp" type="time" step="60" data-field="time" value="'+esc(a.time)+'"></label>'
+      +'<label class="fld">'+I.gauge+'<input class="inp speed-inp" data-field="playbackSpeed" list="speedList" value="'+esc(fmtSpeed(a.playbackSpeed))+'"></label>'
+      +'<label class="fld eps">'+I.layers+'<input class="inp num" data-field="episodesWatched" type="number" min="0" max="9999" value="'+watched+'"><i>/</i><input class="inp num" data-field="episodesTotal" type="number" min="0" max="9999" value="'+total+'"></label>'
+      +'</div>'
+    :'<div class="meta-line">'+esc(metaLine)+'</div>'
+      +'<div class="sub-line">'+esc(subParts.join(' • '))+'</div>'
+      +(a.description?'<div class="desc">'+esc(a.description)+'</div>':'');
   return '<article class="card'+(a.id===selectedId?' sel':'')+'" data-id="'+esc(a.id)+'" style="--i:'+Math.min(i,10)+'" tabindex="0">'
-    +'<div class="thumb" data-act="info" title="Подробнее"><span class="ph">'+esc((title.trim().charAt(0)||'?').toUpperCase())+'</span>'+cover+'</div>'
-    +'<div class="cbody">'
-    +'<div class="crow">'+titleHtml
-    +'<div class="cactions">'
-    +'<button class="ibtn" data-act="info" title="Инфо об аниме">'+I.info+'</button>'
-    +(editMode?'<button class="ibtn" data-act="move" title="Переместить в другой день">'+I.move+'</button>'
-      +'<button class="ibtn danger" data-act="del" title="Удалить">'+I.trash+'</button>':'')
-    +'</div></div>'
-    +'<div class="meta">'+metaHtml+'</div>'
-    +'<div class="crow bottom">'
-    +'<button class="btn tiny ghost epbtn" data-act="episodes" title="Отметить просмотренные серии">'+I.check+'<span>Серии · '+marked+(total?' / '+total:'')+'</span></button>'
-    +'<div class="prog" title="Отмечено '+marked+(total?' из '+total:'')+'"><i class="pw" style="width:'+wPct+'%"></i><i class="pm" style="width:'+mPct+'%"></i></div>'
-    +'<div class="links">'+linkBtn(a,'anixart')+linkBtn(a,'aninet')+linkBtn(a,'telegram')
-    +(editMode&&(a.links.anixart||a.links.aninet)?'<button class="ibtn" data-act="refetch" title="Обновить данные из Anixart/Aninet">'+I.refresh+'</button>':'')
-    +'</div></div></div>'
-    +(fetching.has(a.id)?'<div class="loadov"><span class="spin"></span></div>':'')
-    +'</article>';
+    +'<div class="thumb" data-act="info"><span class="ph">'+esc((title.trim().charAt(0)||'?').toUpperCase())+'</span>'+cover+'<span class="pill '+st.cls+'">'+esc(st.txt)+'</span></div>'
+    +'<div class="cbody"><div class="crow">'+titleHtml+'<button class="ibtn dots" data-act="menu" aria-label="Действия">'+I.dots+'</button></div>'+body+'</div>'
+    +(fetching.has(a.id)?'<div class="loadov"><span class="spin"></span></div>':'')+'</article>';
 }
 function renderList(){
-  const day=getDay();sortDay(day);
-  const el=$('#list');
-  if(!day.anime.length){
-    el.innerHTML='<div class="empty">'+I.moon+'<b>«'+esc(day.name)+'» — пока пусто</b>'
-      +'<p>'+(editMode?'Вставьте ссылку Anixart/Aninet выше или добавьте карточку вручную.':'Включите «Редактор», чтобы добавить аниме.')+'</p></div>';
-    return;
-  }
+  const day=getDay();sortDay(day);const el=$('#list');
+  if(!day.anime.length){el.innerHTML='<div class="empty">'+I.moon+'<b>«'+esc(day.name)+'» — пока пусто</b><p>'+(editMode?'Вставьте ссылку или ID выше.':'Включите «Редактор», чтобы добавить.')+'</p></div>';return;}
   el.innerHTML=day.anime.map((a,i)=>cardHTML(a,i)).join('');
 }
 function renderSidebar(){
-  const el=$('#sidebar');
-  const a=selectedId?getAnime(selectedId):null;
-  if(!a){
-    el.classList.remove('open');el.innerHTML='';
-    document.body.classList.remove('drawer');$('#backdrop').classList.add('hidden');
-    return;
-  }
-  el.classList.add('open');
-  document.body.classList.add('drawer');$('#backdrop').classList.remove('hidden');
+  const el=$('#sidebar');const a=selectedId?getAnime(selectedId):null;
+  if(!a){el.classList.remove('open');el.innerHTML='';document.body.classList.remove('drawer');$('#backdrop').classList.add('hidden');return;}
+  el.classList.add('open');document.body.classList.add('drawer');$('#backdrop').classList.remove('hidden');
   const total=a.episodesTotal,watched=a.episodesWatched;
   const names={anixart:'Anixart',aninet:'Aninet',telegram:'Telegram'};
-  el.innerHTML=
-    '<div class="sb-head"><h3>Об аниме</h3><button class="ibtn" data-sact="close" aria-label="Закрыть">'+I.x+'</button></div>'
-    +'<div class="sb-cover"><span class="ph">'+esc((a.title||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'
-    +(a.cover?'<img src="'+esc(a.cover)+'" alt="" onerror="this.remove()">':'')
-    +(fetching.has(a.id)?'<span class="spin big"></span>':'')+'</div>'
-    +(editMode?'<div class="sb-row"><input class="inp" data-sfield="cover" placeholder="URL обложки (https://…)" value="'+esc(a.cover)+'"><button class="ibtn" data-sact="refetch" title="Подтянуть данные из Anixart/Aninet">'+I.refresh+'</button></div>':'')
+  el.innerHTML='<div class="sb-head"><h3>Об аниме</h3><button class="ibtn" data-sact="close">'+I.x+'</button></div>'
+    +'<div class="sb-cover"><span class="ph">'+esc((a.title||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'+(a.cover?'<img src="'+esc(a.cover)+'" alt="" onerror="this.remove()">':'')+(fetching.has(a.id)?'<span class="spin big"></span>':'')+'</div>'
+    +(editMode?'<div class="sb-row"><input class="inp" data-sfield="cover" placeholder="URL обложки" value="'+esc(a.cover)+'"><button class="ibtn" data-sact="refetch">'+I.refresh+'</button></div>':'')
     +'<h2 class="sb-title">'+esc(a.title||'Без названия')+'</h2>'
-    +'<div class="sb-chips">'
-    +'<span class="chip">'+I.layers+watched+' / '+(total||'?')+' серий</span>'
+    +'<div class="sb-chips"><span class="chip">'+I.layers+watched+' / '+(total||'?')+' серий</span>'
     +'<span class="chip">'+I.clock+esc(a.time||'время не указано')+'</span>'
     +(a.voice?'<span class="chip">'+I.mic+esc(a.voice)+'</span>':'')
-    +'<span class="chip">'+I.check+'отмечено '+a.markedEpisodes.length+'</span>'
-    +'</div>'
+    +(a.rating>0?'<span class="chip">'+a.rating+'★</span>':'')
+    +'<span class="chip">'+I.check+'отмечено '+a.markedEpisodes.length+'</span></div>'
+    +(a.description?'<div class="sb-desc">'+esc(a.description)+'</div>':'')
+    +(editMode?'<label class="set-f"><span>Описание</span><textarea class="inp" rows="4" data-sfield="description">'+esc(a.description)+'</textarea></label>':'')
     +'<label class="sb-speed"><span>Скорость плеера</span><input class="inp" data-sfield="playbackSpeed" list="speedList" value="'+esc(fmtSpeed(a.playbackSpeed))+'"'+(editMode?'':' disabled')+'></label>'
-    +'<div class="sb-links">'+['anixart','aninet','telegram'].map(k=>{
-      const u=a.links[k];const inner=k==='telegram'?I.plane:(k==='anixart'?'A':'N');
-      return u
-        ?'<a class="lk '+k+' wide" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'<b>'+names[k]+'</b></a>'
-        :'<span class="lk '+k+' wide off">'+inner+'<b>'+names[k]+'</b></span>';
-    }).join('')+'</div>'
+    +'<div class="sb-links">'+['anixart','aninet','telegram'].map(k=>{const u=a.links[k];const inner=k==='telegram'?I.plane:(k==='anixart'?'A':'N');return u?'<a class="lk '+k+' wide" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'<b>'+names[k]+'</b></a>':'<span class="lk '+k+' wide off">'+inner+'<b>'+names[k]+'</b></span>';}).join('')+'</div>'
     +'<button class="btn ghost wide" data-sact="episodes">'+I.check+'Отметить серии</button>'
     +'<button class="btn wide" data-sact="close">Закрыть</button>';
 }
-function renderAll(){
-  renderEditBtn();renderTabs();renderToolbar();renderList();renderSidebar();renderStatus();renderBanner();
-}
-
-/* ================= toasts ================= */
-function toast(msg,type){
-  const box=$('#toasts');
-  const t=document.createElement('div');
-  t.className='toast '+(type||'info');
-  t.innerHTML='<span>'+esc(msg)+'</span>';
-  box.appendChild(t);
-  while(box.children.length>4)box.firstChild.remove();
-  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),350);},3800);
-}
-
-/* ================= modal core ================= */
+function renderAll(){renderEditBtn();renderTabs();renderToolbar();renderList();renderSidebar();renderStatus();renderBanner();}
+function toast(msg,type){const box=$('#toasts');const t=document.createElement('div');t.className='toast '+(type||'info');t.innerHTML='<span>'+esc(msg)+'</span>';box.appendChild(t);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),350);},3800);}
 let modalCleanup=null;
-function openModal(html,cls){
-  closeModal();
-  const root=$('#modalRoot');
-  root.innerHTML='<div class="overlay"><div class="modal '+(cls||'')+'" role="dialog" aria-modal="true">'+html+'</div></div>';
-  const ov=root.firstElementChild;
-  ov.addEventListener('mousedown',e=>{if(e.target===ov)closeModal();});
-  return ov.querySelector('.modal');
-}
-function closeModal(){
-  const root=$('#modalRoot');
-  if(root.innerHTML){
-    root.innerHTML='';
-    if(modalCleanup){const f=modalCleanup;modalCleanup=null;f();}
+function openModal(html,cls){closeModal();const root=$('#modalRoot');root.innerHTML='<div class="overlay"><div class="modal '+(cls||'')+'" role="dialog">'+html+'</div></div>';const ov=root.firstElementChild;ov.addEventListener('mousedown',e=>{if(e.target===ov)closeModal();});return ov.querySelector('.modal');}
+function closeModal(){const root=$('#modalRoot');if(root.innerHTML){root.innerHTML='';if(modalCleanup){const f=modalCleanup;modalCleanup=null;f();}}}
+function confirmModal(msg,okText){return new Promise(res=>{let done=false;const finish=v=>{if(!done){done=true;res(v);}};const m=openModal('<h3 class="m-title">Подтверждение</h3><p class="m-text">'+msg+'</p><div class="m-actions"><button class="btn ghost" data-m="no">Отмена</button><button class="btn danger" data-m="yes">'+esc(okText||'Удалить')+'</button></div>');modalCleanup=()=>finish(false);m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;modalCleanup=null;closeModal();finish(b.dataset.m==='yes');});});}
+function cardMenu(a){
+  const names={anixart:'Anixart',aninet:'Aninet',telegram:'Telegram'};
+  let h='<h3 class="m-title">'+esc(a.title||'Без названия')+'</h3><div class="menu-list">';
+  h+='<button class="menu-it" data-m="info">'+I.info+'Инфо об аниме</button>';
+  h+='<button class="menu-it" data-m="episodes">'+I.check+'Отметить серии</button>';
+  if(a.links.anixart||a.links.aninet)h+='<button class="menu-it" data-m="refetch">'+I.refresh+'Обновить данные</button>';
+  ['anixart','aninet','telegram'].forEach(k=>{if(a.links[k])h+='<a class="menu-it" href="'+esc(a.links[k])+'" target="_blank" rel="noopener" data-m="open">'+I.link+'Открыть '+names[k]+'</a>';});
+  if(editMode){
+    h+='<div class="menu-sep"></div>';
+    ['anixart','aninet','telegram'].forEach(k=>{h+='<button class="menu-it" data-m="link" data-k="'+k+'">'+I.pencil+'Ссылка '+names[k]+'</button>';});
+    h+='<button class="menu-it" data-m="move">'+I.move+'Переместить</button>';
+    h+='<button class="menu-it danger" data-m="del">'+I.trash+'Удалить</button>';
   }
-}
-function confirmModal(msg,okText){
-  return new Promise(res=>{
-    let done=false;
-    const finish=v=>{if(!done){done=true;res(v);}};
-    const m=openModal('<h3 class="m-title">Подтверждение</h3><p class="m-text">'+msg+'</p>'
-      +'<div class="m-actions"><button class="btn ghost" data-m="no">Отмена</button>'
-      +'<button class="btn danger" data-m="yes">'+esc(okText||'Удалить')+'</button></div>');
-    modalCleanup=()=>finish(false);
-    m.addEventListener('click',e=>{
-      const b=e.target.closest('[data-m]');if(!b)return;
-      modalCleanup=null;closeModal();finish(b.dataset.m==='yes');
-    });
-  });
-}
-
-/* ================= modals ================= */
-function tabModal(existing){
-  const m=openModal('<h3 class="m-title">'+(existing?'Переименовать вкладку':'Новая вкладка')+'</h3>'
-    +'<input id="tabName" class="inp" maxlength="24" placeholder="Например: Архив, Смотрю, План" value="'+esc(existing?existing.name:'')+'">'
-    +'<div class="m-actions"><button class="btn ghost" data-m="cancel">Отмена</button>'
-    +'<button class="btn" data-m="ok">'+(existing?'Сохранить':'Создать')+'</button></div>');
-  const inp=$('#tabName',m);inp.focus();
-  const ok=()=>{
-    const name=inp.value.trim();
-    if(!name){toast('Введите название вкладки','error');return;}
-    if(existing){existing.name=name;}
-    else{const d={id:uid('c'),name,anime:[]};config.days.push(d);activeDayId=d.id;selectedId=null;}
-    touch();closeModal();renderAll();
-    toast(existing?'Вкладка обновлена':'Вкладка создана','success');
-  };
+  h+='</div><div class="m-actions"><button class="btn ghost" data-m="close">Закрыть</button></div>';
+  const m=openModal(h);
   m.addEventListener('click',e=>{
-    const b=e.target.closest('[data-m]');if(!b)return;
-    if(b.dataset.m==='ok')ok();else closeModal();
+    const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;
+    if(k==='open'){closeModal();return;}
+    closeModal();
+    if(k==='info')openInfo(a.id);
+    else if(k==='episodes')episodesModal(a);
+    else if(k==='refetch')refetch(a);
+    else if(k==='link')linkModal(a,b.dataset.k);
+    else if(k==='move')moveModal(a);
+    else if(k==='del')delAnime(a);
   });
+}
+function tabModal(existing){
+  const m=openModal('<h3 class="m-title">'+(existing?'Переименовать вкладку':'Новая вкладка')+'</h3><input id="tabName" class="inp" maxlength="24" placeholder="Например: Архив, Смотрю" value="'+esc(existing?existing.name:'')+'"><div class="m-actions"><button class="btn ghost" data-m="cancel">Отмена</button><button class="btn" data-m="ok">'+(existing?'Сохранить':'Создать')+'</button></div>');
+  const inp=$('#tabName',m);inp.focus();
+  const ok=()=>{const name=inp.value.trim();if(!name){toast('Введите название','error');return;}if(existing){existing.name=name;}else{const d={id:uid('c'),name,anime:[]};config.days.push(d);activeDayId=d.id;selectedId=null;}touch();closeModal();renderAll();toast(existing?'Вкладка обновлена':'Вкладка создана','success');};
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='ok')ok();else closeModal();});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok();}});
 }
 function moveModal(a){
   const others=config.days.filter(d=>d.id!==getDay().id);
-  if(!others.length){toast('Нет других вкладок для перемещения','warn');return;}
-  const m=openModal('<h3 class="m-title">Переместить «'+esc(a.title||'Без названия')+'»</h3>'
-    +'<select id="moveSel" class="inp">'+others.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+' ('+d.anime.length+')</option>').join('')+'</select>'
-    +'<div class="m-actions"><button class="btn ghost" data-m="cancel">Отмена</button><button class="btn" data-m="ok">Переместить</button></div>');
-  m.addEventListener('click',e=>{
-    const b=e.target.closest('[data-m]');if(!b)return;
-    if(b.dataset.m==='ok'){
-      const target=config.days.find(d=>d.id===$('#moveSel',m).value);
-      const src=getDay();
-      src.anime=src.anime.filter(x=>x.id!==a.id);
-      target.anime.push(a);sortDay(target);
-      if(selectedId===a.id)selectedId=null;
-      touch();closeModal();renderList();renderSidebar();
-      toast('Перемещено в «'+target.name+'»','success');
-    }else closeModal();
-  });
+  if(!others.length){toast('Нет других вкладок','warn');return;}
+  const m=openModal('<h3 class="m-title">Переместить «'+esc(a.title||'Без названия')+'»</h3><select id="moveSel" class="inp">'+others.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+' ('+d.anime.length+')</option>').join('')+'</select><div class="m-actions"><button class="btn ghost" data-m="cancel">Отмена</button><button class="btn" data-m="ok">Переместить</button></div>');
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='ok'){const target=config.days.find(d=>d.id===$('#moveSel',m).value);const src=getDay();src.anime=src.anime.filter(x=>x.id!==a.id);target.anime.push(a);sortDay(target);if(selectedId===a.id)selectedId=null;touch();closeModal();renderList();renderSidebar();toast('Перемещено в «'+target.name+'»','success');}else closeModal();});
 }
 function linkModal(a,key){
-  const names={anixart:'Anixart',aninet:'Aninet',telegram:'Telegram'};
-  const canFetch=key!=='telegram';
-  const m=openModal('<h3 class="m-title">Ссылка · '+names[key]+'</h3>'
-    +'<input id="linkUrl" class="inp" type="url" placeholder="https://…" value="'+esc(a.links[key])+'">'
-    +(canFetch?'<p class="hint">Для Anixart/Aninet можно подтянуть обложку, название и счётчик серий.</p>':'')
-    +'<div class="m-actions wrap">'
-    +'<button class="btn ghost" data-m="open">Открыть ↗</button>'
-    +(canFetch?'<button class="btn ghost" data-m="fetch">Подтянуть данные</button>':'')
-    +'<button class="btn" data-m="save">Сохранить</button></div>');
+  const names={anixart:'Anixart',aninet:'Aninet',telegram:'Telegram'};const canFetch=key!=='telegram';
+  const m=openModal('<h3 class="m-title">Ссылка · '+names[key]+'</h3><input id="linkUrl" class="inp" type="url" placeholder="https://…" value="'+esc(a.links[key])+'">'+(canFetch?'<p class="hint">Для Anixart/Aninet можно подтянуть данные.</p>':'')+'<div class="m-actions wrap"><button class="btn ghost" data-m="open">Открыть ↗</button>'+(canFetch?'<button class="btn ghost" data-m="fetch">Подтянуть данные</button>':'')+'<button class="btn" data-m="save">Сохранить</button></div>');
   const inp=$('#linkUrl',m);inp.focus();
-  const read=()=>{
-    const v=inp.value.trim();
-    if(v&&!safeUrl(v)){toast('Нужен полный URL (https://…)','error');return null;}
-    return v;
-  };
-  m.addEventListener('click',e=>{
-    const b=e.target.closest('[data-m]');if(!b)return;
-    const v=read();if(v===null)return;
-    if(b.dataset.m==='open'){
-      if(v)window.open(v,'_blank','noopener');else toast('Ссылка пустая','warn');
-      return;
-    }
+  const read=()=>{const v=inp.value.trim();if(v&&!safeUrl(v)){toast('Нужен полный URL','error');return null;}return v;};
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const v=read();if(v===null)return;
+    if(b.dataset.m==='open'){if(v)openUrl(v);else toast('Ссылка пустая','warn');return;}
     a.links[key]=v;touch();renderList();renderSidebar();
-    if(b.dataset.m==='fetch'){closeModal();openInfo(a.id);refetch(a,v||undefined);}
-    else{closeModal();toast('Ссылка сохранена','success');}
-  });
+    if(b.dataset.m==='fetch'){closeModal();openInfo(a.id);refetch(a,v||undefined);}else{closeModal();toast('Ссылка сохранена','success');}});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('[data-m="save"]',m);if(b)b.click();}});
 }
 function episodesModal(a){
-  const m=openModal('<h3 class="m-title">Отметка серий</h3><p class="m-text">'+esc(a.title||'Без названия')+'</p>'
-    +'<div class="ep-top"><label>Всего серий <input id="epTotal" class="inp" type="number" min="0" max="9999" value="'+(a.episodesTotal||'')+'" placeholder="?"></label>'
-    +'<span id="epCount" class="chip"></span></div>'
-    +'<div id="epGrid" class="epgrid"></div>'
-    +'<div class="m-actions wrap">'
-    +'<button class="btn ghost" data-m="aired">Вышедшие 1–'+(a.episodesWatched||'?')+'</button>'
-    +'<button class="btn ghost" data-m="all">Все</button>'
-    +'<button class="btn ghost" data-m="clear">Сброс</button>'
-    +'<button class="btn" data-m="close">Готово</button></div>','wide');
+  const m=openModal('<h3 class="m-title">Отметка серий</h3><p class="m-text">'+esc(a.title||'Без названия')+'</p><div class="ep-top"><label>Всего серий <input id="epTotal" class="inp" type="number" min="0" max="9999" value="'+(a.episodesTotal||'')+'" placeholder="?"></label><span id="epCount" class="chip"></span></div><div id="epGrid" class="epgrid"></div><div class="m-actions wrap"><button class="btn ghost" data-m="aired">Вышедшие 1–'+(a.episodesWatched||'?')+'</button><button class="btn ghost" data-m="all">Все</button><button class="btn ghost" data-m="clear">Сброс</button><button class="btn" data-m="close">Готово</button></div>','wide');
   const grid=$('#epGrid',m),cnt=$('#epCount',m),tot=$('#epTotal',m);
   const count=()=>a.episodesTotal||Math.max(a.episodesWatched,a.markedEpisodes.length?Math.max.apply(null,a.markedEpisodes):0,12);
   const commit=()=>{touch();renderList();renderSidebar();};
-  const draw=()=>{
-    const n=Math.min(count(),1000);
-    let h='';
-    for(let i=1;i<=n;i++){
-      const on=a.markedEpisodes.indexOf(i)>=0;
-      const aired=a.episodesWatched>=i;
-      h+='<button class="ep'+(on?' on':'')+(aired?' aired':'')+'" data-ep="'+i+'">'+i+'</button>';
-    }
-    grid.innerHTML=h;
-    cnt.textContent='Отмечено '+a.markedEpisodes.length+(a.episodesTotal?' / '+a.episodesTotal:'');
-  };
+  const draw=()=>{const n=Math.min(count(),1000);let h='';for(let i=1;i<=n;i++){const on=a.markedEpisodes.indexOf(i)>=0;const aired=a.episodesWatched>=i;h+='<button class="ep'+(on?' on':'')+(aired?' aired':'')+'" data-ep="'+i+'">'+i+'</button>';}grid.innerHTML=h;cnt.textContent='Отмечено '+a.markedEpisodes.length+(a.episodesTotal?' / '+a.episodesTotal:'');};
   draw();
-  grid.addEventListener('click',e=>{
-    const b=e.target.closest('[data-ep]');if(!b)return;
-    const n=+b.dataset.ep;
-    const s=new Set(a.markedEpisodes);
-    if(s.has(n))s.delete(n);else s.add(n);
-    a.markedEpisodes=[...s].sort((x,y)=>x-y);
-    commit();draw();
-  });
-  tot.addEventListener('change',()=>{
-    a.episodesTotal=toInt(tot.value);
-    if(a.episodesTotal>0){
-      a.markedEpisodes=a.markedEpisodes.filter(n=>n<=a.episodesTotal);
-      if(a.episodesWatched>a.episodesTotal)a.episodesWatched=a.episodesTotal;
-    }
-    commit();draw();
-  });
-  m.addEventListener('click',e=>{
-    const b=e.target.closest('[data-m]');if(!b)return;
-    const k=b.dataset.m;
-    if(k==='close'){closeModal();return;}
-    if(k==='clear')a.markedEpisodes=[];
-    if(k==='all'){const n=Math.min(count(),1000);a.markedEpisodes=Array.from({length:n},(_,i)=>i+1);}
-    if(k==='aired'){
-      const w=Math.min(a.episodesWatched,1000);
-      if(!w){toast('Сначала укажите, сколько серий вышло','warn');return;}
-      a.markedEpisodes=Array.from({length:w},(_,i)=>i+1);
-    }
-    commit();draw();
-  });
+  grid.addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(!b)return;const n=+b.dataset.ep;const s=new Set(a.markedEpisodes);if(s.has(n))s.delete(n);else s.add(n);a.markedEpisodes=[...s].sort((x,y)=>x-y);commit();draw();});
+  tot.addEventListener('change',()=>{a.episodesTotal=toInt(tot.value);if(a.episodesTotal>0){a.markedEpisodes=a.markedEpisodes.filter(n=>n<=a.episodesTotal);if(a.episodesWatched>a.episodesTotal)a.episodesWatched=a.episodesTotal;}commit();draw();});
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;if(k==='close'){closeModal();return;}if(k==='clear')a.markedEpisodes=[];if(k==='all'){const n=Math.min(count(),1000);a.markedEpisodes=Array.from({length:n},(_,i)=>i+1);}if(k==='aired'){const w=Math.min(a.episodesWatched,1000);if(!w){toast('Укажите, сколько серий вышло','warn');return;}a.markedEpisodes=Array.from({length:w},(_,i)=>i+1);}commit();draw();});
 }
 function settingsModal(){
   const m=openModal('<h3 class="m-title">Настройки</h3><div class="set-grid">'
-    +'<label class="set-f"><span>GitHub токен (Personal Access Token)</span>'
-    +'<div class="tokrow"><input id="setToken" class="inp" type="password" placeholder="github_pat_… / ghp_…" value="'+esc(token)+'" autocomplete="off">'
-    +'<button class="ibtn" data-m="eye" title="Показать/скрыть">'+I.eye+'</button></div></label>'
-    +'<p class="hint">Fine-grained токен: доступ к этому репозиторию, <code>Contents → Read and write</code>. Classic: scope <code>public_repo</code> (или <code>repo</code>). Токен хранится только в localStorage вашего браузера и отправляется только в GitHub API.</p>'
-    +'<div class="set-3">'
-    +'<label class="set-f"><span>Владелец</span><input id="setOwner" class="inp" value="'+esc(settings.owner)+'"></label>'
-    +'<label class="set-f"><span>Репозиторий</span><input id="setRepo" class="inp" value="'+esc(settings.repo)+'"></label>'
-    +'<label class="set-f"><span>Ветка</span><input id="setBranch" class="inp" value="'+esc(settings.branch)+'"></label>'
-    +'</div>'
+    +'<label class="set-f"><span>GitHub токен (PAT)</span><div class="tokrow"><input id="setToken" class="inp" type="password" placeholder="github_pat_… / ghp_…" value="'+esc(token)+'" autocomplete="off"><button class="ibtn" data-m="eye">'+I.eye+'</button></div></label>'
+    +'<p class="hint">Fine-grained: Contents → Read and write. Classic: <code>public_repo</code>. Токен только в localStorage вашего браузера.</p>'
+    +'<div class="set-3"><label class="set-f"><span>Владелец</span><input id="setOwner" class="inp" value="'+esc(settings.owner)+'"></label><label class="set-f"><span>Репозиторий</span><input id="setRepo" class="inp" value="'+esc(settings.repo)+'"></label><label class="set-f"><span>Ветка</span><input id="setBranch" class="inp" value="'+esc(settings.branch)+'"></label></div>'
     +'<label class="set-f"><span>Свой CORS-прокси (необязательно)</span><input id="setProxy" class="inp" placeholder="https://my-worker.workers.dev/?url={url}" value="'+esc(settings.proxy||'')+'"></label>'
-    +'<p class="hint">Если публичные прокси недоступны — разверните бесплатный Cloudflare Worker и вставьте его URL с <code>{url}</code>. Это решает проблему загрузки данных навсегда.</p>'
-    +'<div class="m-actions wrap">'
-    +'<button class="btn ghost" data-m="check">Проверить токен</button>'
-    +'<button class="btn ghost" data-m="push">Сохранить на GitHub</button>'
-    +'<button class="btn ghost" data-m="pull">Загрузить с GitHub</button>'
-    +'</div><hr class="sep">'
-    +'<div class="m-actions wrap">'
-    +'<button class="btn ghost" data-m="export">Экспорт JSON</button>'
-    +'<button class="btn ghost" data-m="import">Импорт JSON</button>'
-    +'<input id="impFile" type="file" accept=".json,application/json" hidden>'
-    +'<button class="btn ghost danger" data-m="reset">Сбросить локальные данные</button>'
-    +'</div>'
-    +'<p class="hint">Импорт полностью заменит текущее расписание.</p>'
-    +'<div class="m-actions"><button class="btn" data-m="close">Закрыть</button></div>'
-    +'</div>','wide');
+    +'<p class="hint">Если публичные прокси лежат — разверните бесплатный Cloudflare Worker и вставьте URL с <code>{url}</code>.</p>'
+    +'<div class="m-actions wrap"><button class="btn ghost" data-m="check">Проверить токен</button><button class="btn ghost" data-m="push">Сохранить на GitHub</button><button class="btn ghost" data-m="pull">Загрузить с GitHub</button></div><hr class="sep">'
+    +'<div class="m-actions wrap"><button class="btn ghost" data-m="export">Экспорт JSON</button><button class="btn ghost" data-m="import">Импорт JSON</button><input id="impFile" type="file" accept=".json,application/json" hidden><button class="btn ghost danger" data-m="reset">Сбросить локальные данные</button></div>'
+    +'<div class="m-actions"><button class="btn" data-m="close">Закрыть</button></div></div>','wide');
   const tok=$('#setToken',m);
-  tok.addEventListener('change',()=>{
-    token=tok.value.trim();
-    localStorage.setItem(LS.token,token);
-    remoteSha=null;renderStatus();renderBanner();
-    toast(token?'Токен сохранён':'Токен удалён — режим localStorage','info');
-    if(token)touch();
-  });
-  [['setOwner','owner'],['setRepo','repo'],['setBranch','branch'],['setProxy','proxy']].forEach(p=>{
-    const el=$('#'+p[0],m);
-    el.addEventListener('change',()=>{
-      settings[p[1]]=el.value.trim()||DEF_SET[p[1]];
-      localStorage.setItem(LS.settings,JSON.stringify(settings));
-      remoteSha=null;renderStatus();
-    });
-  });
+  tok.addEventListener('change',()=>{token=tok.value.trim();localStorage.setItem(LS.token,token);remoteSha=null;renderStatus();renderBanner();toast(token?'Токен сохранён':'Токен удалён','info');if(token)touch();});
+  [['setOwner','owner'],['setRepo','repo'],['setBranch','branch'],['setProxy','proxy']].forEach(p=>{const el=$('#'+p[0],m);el.addEventListener('change',()=>{settings[p[1]]=el.value.trim()||DEF_SET[p[1]];localStorage.setItem(LS.settings,JSON.stringify(settings));remoteSha=null;renderStatus();});});
   m.addEventListener('click',async e=>{
-    const b=e.target.closest('[data-m]');if(!b)return;
-    const k=b.dataset.m;
+    const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;
     if(k==='close')closeModal();
     else if(k==='eye'){tok.type=tok.type==='password'?'text':'password';}
-    else if(k==='check'){
-      if(!token){toast('Сначала введите токен','warn');return;}
-      b.disabled=true;
-      try{
-        const r=await fetch('https://api.github.com/repos/'+settings.owner+'/'+settings.repo,{headers:ghHeaders()});
-        if(r.ok){
-          const j=await r.json();
-          toast('Токен работает ✓ '+(j.permissions&&j.permissions.push?'(запись доступна)':'(проверьте права Contents)'),'success');
-        }
-        else if(r.status===401)toast('Неверный токен (401)','error');
-        else if(r.status===404)toast('Репозиторий не найден или нет доступа (404)','error');
-        else toast('GitHub ответил '+r.status,'warn');
-      }catch(err){toast('Сеть: '+err.message,'error');}
-      finally{b.disabled=false;}
-    }
+    else if(k==='check'){if(!token){toast('Введите токен','warn');return;}b.disabled=true;try{const r=await fetch('https://api.github.com/repos/'+settings.owner+'/'+settings.repo,{headers:ghHeaders()});if(r.ok){const j=await r.json();toast('Токен работает ✓ '+(j.permissions&&j.permissions.push?'(запись доступна)':'(проверьте Contents)'),'success');}else if(r.status===401)toast('Неверный токен (401)','error');else if(r.status===404)toast('Репозиторий не найден (404)','error');else toast('GitHub '+r.status,'warn');}catch(err){toast('Сеть: '+err.message,'error');}finally{b.disabled=false;}}
     else if(k==='push'){closeModal();saveNow();}
-    else if(k==='pull'){
-      if(!token){toast('Нужен токен GitHub','warn');return;}
-      if(!(await confirmModal('Заменить текущее расписание версией из репозитория?','Загрузить')))return;
-      try{
-        const r=await ghGet();
-        if(r.cfg){
-          config=normConfig(r.cfg);dirty=false;persistLocal();
-          activeDayId=config.days[0].id;selectedId=null;saveState='sync';
-          renderAll();toast('Загружено с GitHub','success');
-        }else toast('config.json в репозитории не найден','warn');
-      }catch(err){toast('Ошибка: '+err.message,'error');}
-    }
-    else if(k==='export'){
-      const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});
-      const u=URL.createObjectURL(blob);
-      const aEl=document.createElement('a');
-      aEl.href=u;aEl.download='anixart-schedule-config.json';aEl.click();
-      setTimeout(()=>URL.revokeObjectURL(u),2000);
-      toast('Экспортировано','success');
-    }
+    else if(k==='pull'){if(!token){toast('Нужен токен','warn');return;}if(!(await confirmModal('Заменить расписание версией из репозитория?','Загрузить')))return;try{const r=await ghGet();if(r.cfg){config=normConfig(r.cfg);dirty=false;persistLocal();activeDayId=config.days[0].id;selectedId=null;saveState='sync';renderAll();toast('Загружено с GitHub','success');}else toast('config.json не найден','warn');}catch(err){toast('Ошибка: '+err.message,'error');}}
+    else if(k==='export'){const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const aEl=document.createElement('a');aEl.href=u;aEl.download='anixart-schedule-config.json';aEl.click();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Экспортировано','success');}
     else if(k==='import')$('#impFile',m).click();
-    else if(k==='reset'){
-      if(!(await confirmModal('Удалить локальную копию расписания и токен из этого браузера?','Сбросить')))return;
-      localStorage.removeItem(LS.local);localStorage.removeItem(LS.token);
-      token='';dirty=false;remoteSha=null;
-      renderStatus();renderBanner();
-      toast('Локальные данные сброшены','info');
-    }
+    else if(k==='reset'){if(!(await confirmModal('Удалить локальную копию и токен?','Сбросить')))return;localStorage.removeItem(LS.local);localStorage.removeItem(LS.token);token='';dirty=false;remoteSha=null;renderStatus();renderBanner();toast('Сброшено','info');}
   });
-  $('#impFile',m).addEventListener('change',async e=>{
-    const f=e.target.files[0];if(!f)return;
-    try{
-      const obj=JSON.parse(await f.text());
-      if(!obj||!Array.isArray(obj.days))throw new Error('в файле нет массива days');
-      config=normConfig(obj);
-      activeDayId=config.days[0].id;selectedId=null;
-      touch();renderAll();
-      toast('Импортировано','success');
-    }catch(err){toast('Импорт не удался: '+err.message,'error');}
-    finally{e.target.value='';}
-  });
+  $('#impFile',m).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.days))throw new Error('нет массива days');config=normConfig(obj);activeDayId=config.days[0].id;selectedId=null;touch();renderAll();toast('Импортировано','success');}catch(err){toast('Импорт не удался: '+err.message,'error');}finally{e.target.value='';}});
 }
-
-/* ================= actions ================= */
 function openInfo(id){selectedId=id;renderSidebar();renderList();}
 function closeSidebar(){selectedId=null;renderSidebar();renderList();}
-function switchDay(id){
-  activeDayId=id;selectedId=null;
-  renderTabs();renderToolbar();renderList();renderSidebar();
-}
-async function deleteDay(id){
-  const d=config.days.find(x=>x.id===id);
-  if(!d||/^day-\d+$/.test(id))return;
-  if(!(await confirmModal('Удалить вкладку «'+esc(d.name)+'» вместе с аниме ('+d.anime.length+' шт.)?')))return;
-  config.days=config.days.filter(x=>x.id!==id);
-  if(activeDayId===id){activeDayId=config.days[0].id;selectedId=null;}
-  touch();renderAll();toast('Вкладка удалена','info');
-}
-async function delAnime(a){
-  if(!(await confirmModal('Удалить «'+esc(a.title||'Без названия')+'» из «'+esc(getDay().name)+'»?')))return;
-  const d=getDay();
-  d.anime=d.anime.filter(x=>x.id!==a.id);
-  if(selectedId===a.id)selectedId=null;
-  touch();renderList();renderSidebar();toast('Удалено','info');
-}
-function addEmpty(){
-  const a=blankAnime();a.title='Новое аниме';
-  getDay().anime.push(a);sortDay(getDay());
-  touch();renderList();openInfo(a.id);
-  const inp=$('.card[data-id="'+a.id+'"] input[data-field="title"]');
-  if(inp){inp.focus();inp.select();}
-}
+function switchDay(id){activeDayId=id;selectedId=null;renderTabs();renderToolbar();renderList();renderSidebar();}
+async function deleteDay(id){const d=config.days.find(x=>x.id===id);if(!d||/^day-\d+$/.test(id))return;if(!(await confirmModal('Удалить вкладку «'+esc(d.name)+'» ('+d.anime.length+' аниме)?')))return;config.days=config.days.filter(x=>x.id!==id);if(activeDayId===id){activeDayId=config.days[0].id;selectedId=null;}touch();renderAll();toast('Вкладка удалена','info');}
+async function delAnime(a){if(!(await confirmModal('Удалить «'+esc(a.title||'Без названия')+'»?')))return;const d=getDay();d.anime=d.anime.filter(x=>x.id!==a.id);if(selectedId===a.id)selectedId=null;touch();renderList();renderSidebar();toast('Удалено','info');}
+function addEmpty(){const a=blankAnime();a.title='Новое аниме';getDay().anime.push(a);sortDay(getDay());touch();renderList();openInfo(a.id);const inp=$('.card[data-id="'+a.id+'"] input[data-field="title"]');if(inp){inp.focus();inp.select();}}
 function addByUrl(){
-  const inp=$('#addUrl');
-  const url=safeUrl(inp.value);
-  if(!url){toast('Вставьте корректную ссылку (https://…)','error');return;}
+  const inp=$('#addUrl');let raw=inp.value.trim();
+  if(!raw){toast('Вставьте ссылку или ID релиза','error');return;}
+  let url='';
+  if(/^\d{1,7}$/.test(raw))url='https://anixart-app.com/release/'+raw;
+  else{if(!/^https?:\/\//i.test(raw))raw='https://'+raw;url=safeUrl(raw);}
+  if(!url){toast('Некорректная ссылка','error');return;}
   const a=blankAnime();a.title='Загрузка…';
   let host='';try{host=new URL(url).hostname.toLowerCase();}catch(e){}
   if(host.indexOf('anixart')>=0)a.links.anixart=url;
   else if(host.indexOf('aninet')>=0)a.links.aninet=url;
   else if(host.indexOf('t.me')>=0||host.indexOf('telegram')>=0)a.links.telegram=url;
-  getDay().anime.push(a);sortDay(getDay());
-  inp.value='';touch();renderList();openInfo(a.id);
+  getDay().anime.push(a);sortDay(getDay());inp.value='';touch();renderList();openInfo(a.id);
   if(a.links.anixart||a.links.aninet||!a.links.telegram)refetch(a,url);
   else{a.title='Новое аниме';touch();renderList();renderSidebar();}
 }
-
-/* ================= events ================= */
 function bindStatic(){
   $('#settingsBtn').innerHTML=I.gear;
-  $('#editToggle').addEventListener('click',()=>{
-    editMode=!editMode;
-    renderEditBtn();renderTabs();renderToolbar();renderList();renderSidebar();
-    toast(editMode?'Режим редактирования включён':'Режим редактирования выключен','info');
-  });
+  $('#editToggle').addEventListener('click',()=>{editMode=!editMode;renderEditBtn();renderTabs();renderToolbar();renderList();renderSidebar();toast(editMode?'Режим редактирования включён':'Режим редактирования выключен','info');});
   $('#settingsBtn').addEventListener('click',settingsModal);
   $('#statusChip').addEventListener('click',settingsModal);
   $('#bannerSettings').addEventListener('click',settingsModal);
   $('#bannerClose').addEventListener('click',()=>{sessionStorage.setItem(LS.banner,'1');renderBanner();});
   $('#backdrop').addEventListener('click',closeSidebar);
-
-  $('#tabs').addEventListener('click',e=>{
-    const del=e.target.closest('[data-del-day]');
-    if(del){e.stopPropagation();deleteDay(del.dataset.delDay);return;}
-    if(e.target.closest('#addTab')){tabModal(null);return;}
-    const tab=e.target.closest('[data-day]');
-    if(tab)switchDay(tab.dataset.day);
-  });
-
+  $('#tabs').addEventListener('click',e=>{const del=e.target.closest('[data-del-day]');if(del){e.stopPropagation();deleteDay(del.dataset.delDay);return;}if(e.target.closest('#addTab')){tabModal(null);return;}const tab=e.target.closest('[data-day]');if(tab)switchDay(tab.dataset.day);});
   const dv=$('#dayView');
   dv.addEventListener('click',e=>{
     const actEl=e.target.closest('[data-act]');
-    if(actEl){
-      const act=actEl.dataset.act;
-      const card=e.target.closest('.card');
-      const a=card?getAnime(card.dataset.id):null;
-      if(act==='add-url')addByUrl();
-      else if(act==='add-empty')addEmpty();
-      else if(act==='rename-day')tabModal(getDay());
-      else if(act==='info'&&a)openInfo(a.id);
-      else if(act==='del'&&a)delAnime(a);
-      else if(act==='move'&&a)moveModal(a);
-      else if(act==='episodes'&&a)episodesModal(a);
-      else if(act==='edit-link'&&a)linkModal(a,actEl.dataset.link);
-      else if(act==='refetch'&&a)refetch(a);
-      return;
-    }
+    if(actEl){const act=actEl.dataset.act;const card=e.target.closest('.card');const a=card?getAnime(card.dataset.id):null;
+      if(act==='add-url')addByUrl();else if(act==='add-empty')addEmpty();else if(act==='rename-day')tabModal(getDay());
+      else if(act==='info'&&a)openInfo(a.id);else if(act==='menu'&&a)cardMenu(a);
+      else if(act==='del'&&a)delAnime(a);else if(act==='move'&&a)moveModal(a);else if(act==='episodes'&&a)episodesModal(a);else if(act==='refetch'&&a)refetch(a);
+      return;}
     if(e.target.closest('a'))return;
-    if(e.target.closest('input,select,button,label'))return;
-    const card=e.target.closest('.card');
-    if(card)openInfo(card.dataset.id);
+    if(e.target.closest('input,select,button,label,textarea'))return;
+    const card=e.target.closest('.card');if(card)openInfo(card.dataset.id);
   });
-  dv.addEventListener('input',e=>{
-    const f=e.target.dataset.field;
-    if(f!=='title'&&f!=='voice')return;
-    const card=e.target.closest('.card');
-    const a=card&&getAnime(card.dataset.id);if(!a)return;
-    a[f]=e.target.value;touch();renderSidebar();
-  });
+  dv.addEventListener('input',e=>{const f=e.target.dataset.field;if(f!=='title'&&f!=='voice')return;const card=e.target.closest('.card');const a=card&&getAnime(card.dataset.id);if(!a)return;a[f]=e.target.value;touch();renderSidebar();});
   dv.addEventListener('change',e=>{
-    const f=e.target.dataset.field;if(!f)return;
-    const card=e.target.closest('.card');
-    const a=card&&getAnime(card.dataset.id);if(!a)return;
-    if(f==='time'){
-      const raw=e.target.value.trim();
-      const t=normTime(raw);
-      if(t===null&&raw!==''){
-        toast('Неверное время «'+raw+'» — формат HH:MM','error');
-        e.target.value=a.time;
-        e.target.classList.add('invalid');
-        setTimeout(()=>e.target.classList.remove('invalid'),1200);
-        return;
-      }
-      a.time=t||'';sortDay(getDay());touch();renderList();renderSidebar();
-    }else if(f==='playbackSpeed'){
-      const s=parseSpeed(e.target.value);
-      if(s===null){
-        toast('Скорость: число от 0.1 до 16, например 1.5x','error');
-        e.target.value=fmtSpeed(a.playbackSpeed);
-        return;
-      }
-      a.playbackSpeed=s;touch();renderList();renderSidebar();
-    }else if(f==='episodesWatched'||f==='episodesTotal'){
-      a[f]=toInt(e.target.value);
-      if(a.episodesTotal>0){
-        if(a.episodesWatched>a.episodesTotal){
-          a.episodesWatched=a.episodesTotal;
-          toast('«Вышло» не может быть больше «всего» — исправлено','warn');
-        }
-        a.markedEpisodes=a.markedEpisodes.filter(n=>n<=a.episodesTotal);
-      }
-      touch();renderList();renderSidebar();
-    }else if(f==='title'||f==='voice'){
-      a[f]=e.target.value.trim();touch();renderList();renderSidebar();
-    }
+    const f=e.target.dataset.field;if(!f)return;const card=e.target.closest('.card');const a=card&&getAnime(card.dataset.id);if(!a)return;
+    if(f==='time'){const raw=e.target.value.trim();const t=normTime(raw);if(t===null&&raw!==''){toast('Неверное время — формат HH:MM','error');e.target.value=a.time;e.target.classList.add('invalid');setTimeout(()=>e.target.classList.remove('invalid'),1200);return;}a.time=t||'';sortDay(getDay());touch();renderList();renderSidebar();}
+    else if(f==='playbackSpeed'){const s=parseSpeed(e.target.value);if(s===null){toast('Скорость: число 0.1–16, например 1.5x','error');e.target.value=fmtSpeed(a.playbackSpeed);return;}a.playbackSpeed=s;touch();renderList();renderSidebar();}
+    else if(f==='episodesWatched'||f==='episodesTotal'){a[f]=toInt(e.target.value);if(a.episodesTotal>0){if(a.episodesWatched>a.episodesTotal){a.episodesWatched=a.episodesTotal;toast('«Вышло» не больше «всего» — исправлено','warn');}a.markedEpisodes=a.markedEpisodes.filter(n=>n<=a.episodesTotal);}touch();renderList();renderSidebar();}
+    else if(f==='title'||f==='voice'){a[f]=e.target.value.trim();touch();renderList();renderSidebar();}
   });
-  dv.addEventListener('keydown',e=>{
-    if(e.key!=='Enter')return;
-    if(e.target.id==='addUrl'){e.preventDefault();addByUrl();}
-    else if(e.target.matches('input[data-field]'))e.target.blur();
-  });
-
+  dv.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='addUrl'){e.preventDefault();addByUrl();}else if(e.target.matches('input[data-field]'))e.target.blur();});
   const sb=$('#sidebar');
-  sb.addEventListener('click',e=>{
-    const b=e.target.closest('[data-sact]');if(!b)return;
-    if(b.dataset.sact==='close'){closeSidebar();return;}
-    const a=getAnime(selectedId);if(!a)return;
-    if(b.dataset.sact==='episodes')episodesModal(a);
-    else if(b.dataset.sact==='refetch')refetch(a);
-  });
+  sb.addEventListener('click',e=>{const b=e.target.closest('[data-sact]');if(!b)return;if(b.dataset.sact==='close'){closeSidebar();return;}const a=getAnime(selectedId);if(!a)return;if(b.dataset.sact==='episodes')episodesModal(a);else if(b.dataset.sact==='refetch')refetch(a);});
   sb.addEventListener('change',e=>{
-    const f=e.target.dataset.sfield;if(!f)return;
-    const a=getAnime(selectedId);if(!a)return;
-    if(f==='playbackSpeed'){
-      const s=parseSpeed(e.target.value);
-      if(s===null){
-        toast('Скорость: число от 0.1 до 16, например 1.5x','error');
-        e.target.value=fmtSpeed(a.playbackSpeed);
-        return;
-      }
-      a.playbackSpeed=s;touch();renderList();renderSidebar();
-    }else if(f==='cover'){
-      const v=e.target.value.trim();
-      if(v&&!safeUrl(v)){
-        toast('URL обложки должен начинаться с http(s)://','error');
-        e.target.value=a.cover;return;
-      }
-      a.cover=v;touch();renderList();renderSidebar();
-    }
+    const f=e.target.dataset.sfield;if(!f)return;const a=getAnime(selectedId);if(!a)return;
+    if(f==='playbackSpeed'){const s=parseSpeed(e.target.value);if(s===null){toast('Скорость: число 0.1–16','error');e.target.value=fmtSpeed(a.playbackSpeed);return;}a.playbackSpeed=s;touch();renderList();renderSidebar();}
+    else if(f==='cover'){const v=e.target.value.trim();if(v&&!safeUrl(v)){toast('URL обложки должен начинаться с http(s)://','error');e.target.value=a.cover;return;}a.cover=v;touch();renderList();renderSidebar();}
+    else if(f==='description'){a.description=e.target.value;touch();renderList();}
   });
-
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){
-      if($('#modalRoot').firstChild)closeModal();
-      else if(selectedId)closeSidebar();
-    }
-  });
-  window.addEventListener('beforeunload',()=>{
-    if(dirty){persistLocal();if(token)saveNow();}
-  });
-  document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='hidden'&&dirty){persistLocal();if(token)saveNow();}
-  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modalRoot').firstChild)closeModal();else if(selectedId)closeSidebar();}});
+  window.addEventListener('beforeunload',()=>{if(dirty){persistLocal();if(token)saveNow();}});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty){persistLocal();if(token)saveNow();}});
 }
-
-/* ================= init ================= */
-(async function init(){
-  bindStatic();
-  renderStatus();
-  await loadConfig();
-  saveState=token?(dirty?'dirty':'sync'):'local';
-  renderAll();
-  if(loadNote)setTimeout(()=>toast(loadNote,'warn'),500);
-  if(dirty&&token){clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,900);}
-})();
+(async function init(){bindStatic();renderStatus();await loadConfig();saveState=token?(dirty?'dirty':'sync'):'local';renderAll();if(loadNote)setTimeout(()=>toast(loadNote,'warn'),500);if(dirty&&token){clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,900);}})();
 </script>
 </body>
 </html>
